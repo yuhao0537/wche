@@ -174,7 +174,7 @@ class StoryTimeline:
         self._last_time = timestamp
 
 
-__all__ = ["TimelineAction", "MoveTo", "FaceCharacter", "MotionTransition", "EmitEvent", "AttachProp", "TransferProp", "DialogueLine", "ApproachCharacter", "PoseGesture", "FacialExpression", "StoryTimeline"]
+__all__ = ["TimelineAction", "MoveTo", "FaceCharacter", "MotionTransition", "EmitEvent", "AttachProp", "TransferProp", "DialogueLine", "ApproachCharacter", "PoseGesture", "ReachForProp", "FacialExpression", "StoryTimeline"]
 
 
 
@@ -375,6 +375,34 @@ class PoseGesture(TimelineAction):
         for name, target in self.target_rotations.items():
             pose.set_rotation(character.skeleton, name, quat_slerp(self._origin_rotations[name], target, amount))
         character.set_pose(pose)
+
+
+@dataclass
+class ReachForProp(PoseGesture):
+    """A named reach gesture with lifecycle events; bone targets are rig-tunable."""
+    prop_id: str = ""
+    _reach_started: bool = field(default=False, init=False, repr=False)
+    _reach_finished: bool = field(default=False, init=False, repr=False)
+
+    def __post_init__(self):
+        super().__post_init__()
+        if not isinstance(self.prop_id, str) or not self.prop_id.strip():
+            raise ValueError("ReachForProp requires a prop_id")
+        self.prop_id = self.prop_id.strip()
+
+    def apply(self, scene, time: float) -> None:
+        scene.get_prop(self.prop_id)
+        super().apply(scene, time)
+        if time >= self.start and not self._reach_started:
+            scene.emit_event("reach_started", {
+                "character_id": self.character_id, "prop_id": self.prop_id
+            })
+            self._reach_started = True
+        if time >= self.end and not self._reach_finished:
+            scene.emit_event("reach_finished", {
+                "character_id": self.character_id, "prop_id": self.prop_id
+            })
+            self._reach_finished = True
 
 
 @dataclass
