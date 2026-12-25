@@ -4,7 +4,7 @@ CPU-first, renderer-independent humanoid motion runtime foundation.
 
 The core calculates humanoid transforms and motion on a normal CPU without requiring a GPU, renderer, Blender runtime or window.
 
-## Current milestone: skeleton, motion playback and layered poses
+## Current milestone: multi-character scene runtime
 
 Implemented:
 - Validated humanoid bone hierarchy, rest-pose offsets and optional joint rotation limits.
@@ -13,6 +13,8 @@ Implemented:
 - Keyframe clips, quaternion interpolation, deterministic playback and named motion states with cross-fade transitions.
 - Masked pose layers: gesture/head/upper-body overlays can affect selected bones while the base motion retains the remaining bones and root translation by default.
 - Deterministic procedural walk-cycle generator with alternating legs, knee bends, counter-swinging arms and subtle body bounce.
+- Independent character instances with cloned skeleton/pose data, per-character motion state and scene-space transforms.
+- A shared deterministic scene clock that advances all characters together and returns each character's world-space FK transforms.
 - A 20-bone starter humanoid and automated tests.
 
 Not implemented yet: contact-aware foot locking, IK, physics/contact solving, balance, mesh skinning, GLB import/export, rendering, script planning or video output. The current gait is a simple kinematic cycle, not physically grounded locomotion. These are future milestones.
@@ -24,12 +26,14 @@ AI-Girl-3D/
 ├── config/humanoid_starter.json
 ├── examples/
 │   ├── export_pose.py
+│   ├── multi_character_scene.py
 │   ├── play_clip.py
 │   ├── procedural_gait.py
 │   ├── state_machine.py
 │   └── stand_pose.py
 ├── src/aigirl3d/
 │   ├── __init__.py
+│   ├── character.py
 │   ├── humanoid.py
 │   ├── io.py
 │   ├── kinematics.py
@@ -66,6 +70,7 @@ pytest -q
 python examples/stand_pose.py
 python examples/play_clip.py
 python examples/state_machine.py
+python examples/multi_character_scene.py
 python examples/export_pose.py
 ```
 
@@ -79,7 +84,7 @@ python examples/export_pose.py
 ## Roadmap
 
 1. **Motion quality:** improve gait with foot contact/locking, IK, turning and motion transitions.
-2. **Multi-character runtime:** independent character pose/state instances with shared scene time and interaction events.
+2. **Scene interaction:** character blocking, spatial actions, interaction events and shared story timeline.
 3. **Story staging:** scene objects, character blocking, dialogue/action timeline and continuity checks.
 4. **Director and cameras:** convert a script into validated scene/action data, then plan coverage and cuts.
 5. **Output:** optional render, voice, subtitles and video adapters.
