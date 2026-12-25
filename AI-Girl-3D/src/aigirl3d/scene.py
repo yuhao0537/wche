@@ -9,7 +9,8 @@ class SceneRuntime:
     """A shared deterministic clock and registry for independent characters."""
 
     def __init__(self):
-        self.characters: dict[str, CharacterRuntime] = {}\n        self.props = {}
+        self.characters: dict[str, CharacterRuntime] = {}
+        self.props = {}
         self.time = 0.0
         self.timeline = None
         self._events: list[dict] = []
@@ -31,6 +32,23 @@ class SceneRuntime:
             return self.characters.pop(character_id)
         except KeyError:
             raise KeyError(f"Unknown character: {character_id}") from None
+
+    def add_prop(self, prop) -> None:
+        from .prop import PropRuntime
+        if not isinstance(prop, PropRuntime):
+            raise TypeError("prop must be a PropRuntime")
+        if prop.prop_id in self.props:
+            raise ValueError(f"Prop already exists: {prop.prop_id}")
+        self.props[prop.prop_id] = prop
+
+    def get_prop(self, prop_id: str):
+        try:
+            return self.props[prop_id]
+        except KeyError:
+            raise KeyError(f"Unknown prop: {prop_id}") from None
+
+    def sample_props(self) -> dict:
+        return {prop_id: prop.world_transform(self) for prop_id, prop in self.props.items()}
 
     def get_character(self, character_id: str) -> CharacterRuntime:
         try:
