@@ -15,7 +15,7 @@ Implemented:
 - Deterministic procedural walk-cycle generator with alternating legs, knee bends, counter-swinging arms and subtle body bounce.
 - Independent character instances with cloned skeleton/pose data, per-character motion state and scene-space transforms.
 - A shared deterministic scene clock that advances all characters together and returns each character's world-space FK transforms.
-- A story timeline with overlapping move-to, face-character, motion-transition and one-shot event actions.
+- A story timeline with overlapping move-to, face-character, motion-transition and one-shot event actions.\n- Renderer-free props that can attach to character hand bones, follow their world transforms, and transfer ownership between characters.\n- Dialogue-line timeline cues with speaker, text, emotion/voice metadata and start/end events; audio synthesis is not included yet.
 - A 20-bone starter humanoid and automated tests.
 
 Not implemented yet: contact-aware foot locking, IK, physics/contact solving, balance, mesh skinning, GLB import/export, rendering, script planning or video output. The current gait is a simple kinematic cycle, not physically grounded locomotion. These are future milestones.
@@ -45,7 +45,7 @@ AI-Girl-3D/
 │   ├── motion_layers.py
 │   ├── motion_player.py
 │   ├── motion_state.py
-│   ├── pose.py
+│   ├── pose.py\n│   ├── prop.py
 │   └── skeleton.py
 ├── tests/
 │   ├── test_io.py
@@ -73,7 +73,7 @@ python examples/stand_pose.py
 python examples/play_clip.py
 python examples/state_machine.py
 python examples/multi_character_scene.py
-python examples/story_scene.py
+python examples/story_scene.py\npython examples/prop_handoff.py
 python examples/export_pose.py
 ```
 
@@ -87,8 +87,8 @@ python examples/export_pose.py
 ## Roadmap
 
 1. **Motion quality:** improve gait with foot contact/locking, IK, turning and motion transitions.
-2. **Richer interaction:** target-relative movement, handoff/contact actions, collision-aware blocking and dialogue cues.
-3. **Story staging:** scene objects, dialogue/action timeline, beat sequencing and continuity checks.
+2. **Richer interaction:** target-relative movement, animated handoff/contact actions, collision-aware blocking and dialogue/voice synchronization.
+3. **Story staging:** richer scene objects, dialogue/action timeline, beat sequencing and continuity checks.
 4. **Director and cameras:** convert a script into validated scene/action data, then plan coverage and cuts.
 5. **Output:** optional render, voice, subtitles and video adapters.
 
