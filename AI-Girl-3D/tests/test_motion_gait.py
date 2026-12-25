@@ -14,7 +14,8 @@ def test_gait_swings_legs_in_opposite_directions():
     left = pose.get_rotation("left_thigh")
     right = pose.get_rotation("right_thigh")
     assert not np.allclose(left, right)
-    assert pose.get_rotation("left_shin")[0] == pytest.approx(pose.get_rotation("left_shin")[0])
+    assert np.allclose(pose.get_rotation("left_shin"), [1.0, 0.0, 0.0, 0.0])
+    assert not np.allclose(pose.get_rotation("right_shin"), [1.0, 0.0, 0.0, 0.0])
 
 
 def test_gait_is_periodic_and_deterministic():
