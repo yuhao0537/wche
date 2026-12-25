@@ -28,3 +28,4 @@ jobs:
       - run: python examples/play_clip.py
       - run: python examples/story_scene.py
       - run: python examples/prop_handoff.py
+      - run: python -m aigirl3d --output output/ci-preview.gif
