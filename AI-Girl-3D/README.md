@@ -18,6 +18,7 @@ Implemented:
 - A story timeline with overlapping move-to, face-character, motion-transition and one-shot event actions.
 - Renderer-free props that can attach to character hand bones, follow their world transforms, and transfer ownership between characters.
 - Dialogue-line timeline cues with speaker, text, emotion/voice metadata and start/end events; audio synthesis is not included yet.
+- Target-relative character approach, smooth per-bone reach gestures, handoff lifecycle events and semantic facial-expression weights on the shared scene clock.
 - A 20-bone starter humanoid and automated tests.
 
 Not implemented yet: contact-aware foot locking, IK, physics/contact solving, balance, mesh skinning, GLB import/export, rendering, script planning or video output. The current gait is a simple kinematic cycle, not physically grounded locomotion. These are future milestones.
@@ -50,7 +51,9 @@ AI-Girl-3D/
 │   ├── motion_state.py
 │   ├── pose.py
 │   ├── prop.py
-│   └── skeleton.py
+│   ├── scene.py
+│   ├── skeleton.py
+│   └── story.py
 ├── tests/
 │   ├── test_io.py
 │   ├── test_kinematics.py
