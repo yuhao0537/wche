@@ -15,7 +15,7 @@ Implemented:
 - JSON load/save helpers for skeletons and poses.
 - A 20-bone starter humanoid, sample JSON rig, console example and automated tests.
 
-Not implemented yet: inverse kinematics (IK), animation clips, motion blending, gait generation, physics/contact solving, balance, mesh skinning, GLB import/export, rendering or AI orchestration. These are later milestones, not hidden dependencies.
+Not implemented yet: inverse kinematics (IK), layered/additive animation blending, procedural gait generation, physics/contact solving, balance, mesh skinning, GLB import/export, rendering or AI orchestration. These are later milestones, not hidden dependencies.
 
 ## Project layout
 
