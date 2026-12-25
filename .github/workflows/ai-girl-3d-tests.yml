@@ -26,3 +26,5 @@ jobs:
       - run: pytest -q
       - run: python examples/stand_pose.py
       - run: python examples/play_clip.py
+      - run: python examples/story_scene.py
+      - run: python examples/prop_handoff.py
