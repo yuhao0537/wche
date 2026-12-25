@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 
 from aigirl3d.humanoid import make_starter_humanoid
+from aigirl3d.math3d import quat_from_euler_xyz_degrees, quat_rotate
 from aigirl3d.motion import AnimationClip, Keyframe
 from aigirl3d.motion_state import MotionStateMachine
 from aigirl3d.pose import Pose
@@ -73,3 +74,16 @@ def test_update_rejects_invalid_delta_and_requires_start():
     machine.start("a")
     with pytest.raises(ValueError):
         machine.update(-0.1, rig)
+
+def test_crossfade_blends_joint_rotations_not_only_root_position():
+    rig = make_starter_humanoid()
+    idle = Pose()
+    turned = Pose(rotations={"head": quat_from_euler_xyz_degrees([0, 90, 0])})
+    machine = MotionStateMachine()
+    machine.add_state("idle", AnimationClip("idle", [Keyframe(0, idle), Keyframe(1, idle)]))
+    machine.add_state("look", AnimationClip("look", [Keyframe(0, turned), Keyframe(1, turned)]))
+    machine.start("idle")
+    machine.transition_to("look", 1.0)
+    halfway = machine.update(0.5, rig)
+    forward = quat_rotate(halfway.get_rotation("head"), [0, 0, 1])
+    assert np.allclose(forward, [np.sqrt(0.5), 0, np.sqrt(0.5)], atol=1e-6)
