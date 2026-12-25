@@ -1,0 +1,311 @@
+{
+  "coordinate_system": "right_handed_y_up_z_forward",
+  "rotation_order": "XYZ",
+  "quaternion_order": "wxyz",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "rest_translation": [
+        0,
+        0,
+        0
+      ],
+      "rotation_limits": null
+    },
+    {
+      "name": "pelvis",
+      "parent": "root",
+      "rest_translation": [
+        0,
+        0.9,
+        0
+      ],
+      "rotation_limits": null
+    },
+    {
+      "name": "spine",
+      "parent": "pelvis",
+      "rest_translation": [
+        0,
+        0.18,
+        0
+      ],
+      "rotation_limits": null
+    },
+    {
+      "name": "chest",
+      "parent": "spine",
+      "rest_translation": [
+        0,
+        0.22,
+        0
+      ],
+      "rotation_limits": null
+    },
+    {
+      "name": "neck",
+      "parent": "chest",
+      "rest_translation": [
+        0,
+        0.2,
+        0
+      ],
+      "rotation_limits": null
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "rest_translation": [
+        0,
+        0.12,
+        0
+      ],
+      "rotation_limits": null
+    },
+    {
+      "name": "left_shoulder",
+      "parent": "chest",
+      "rest_translation": [
+        -0.18,
+        0.14,
+        0
+      ],
+      "rotation_limits": null
+    },
+    {
+      "name": "left_upper_arm",
+      "parent": "left_shoulder",
+      "rest_translation": [
+        -0.12,
+        0,
+        0
+      ],
+      "rotation_limits": [
+        [
+          -120,
+          120
+        ],
+        [
+          -100,
+          100
+        ],
+        [
+          -120,
+          120
+        ]
+      ]
+    },
+    {
+      "name": "left_forearm",
+      "parent": "left_upper_arm",
+      "rest_translation": [
+        -0.27,
+        0,
+        0
+      ],
+      "rotation_limits": [
+        [
+          -5,
+          150
+        ],
+        [
+          -10,
+          10
+        ],
+        [
+          -10,
+          10
+        ]
+      ]
+    },
+    {
+      "name": "left_hand",
+      "parent": "left_forearm",
+      "rest_translation": [
+        -0.24,
+        0,
+        0
+      ],
+      "rotation_limits": null
+    },
+    {
+      "name": "right_shoulder",
+      "parent": "chest",
+      "rest_translation": [
+        0.18,
+        0.14,
+        0
+      ],
+      "rotation_limits": null
+    },
+    {
+      "name": "right_upper_arm",
+      "parent": "right_shoulder",
+      "rest_translation": [
+        0.12,
+        0,
+        0
+      ],
+      "rotation_limits": [
+        [
+          -120,
+          120
+        ],
+        [
+          -100,
+          100
+        ],
+        [
+          -120,
+          120
+        ]
+      ]
+    },
+    {
+      "name": "right_forearm",
+      "parent": "right_upper_arm",
+      "rest_translation": [
+        0.27,
+        0,
+        0
+      ],
+      "rotation_limits": [
+        [
+          -5,
+          150
+        ],
+        [
+          -10,
+          10
+        ],
+        [
+          -10,
+          10
+        ]
+      ]
+    },
+    {
+      "name": "right_hand",
+      "parent": "right_forearm",
+      "rest_translation": [
+        0.24,
+        0,
+        0
+      ],
+      "rotation_limits": null
+    },
+    {
+      "name": "left_thigh",
+      "parent": "pelvis",
+      "rest_translation": [
+        -0.1,
+        -0.08,
+        0
+      ],
+      "rotation_limits": [
+        [
+          -100,
+          100
+        ],
+        [
+          -35,
+          35
+        ],
+        [
+          -45,
+          45
+        ]
+      ]
+    },
+    {
+      "name": "left_shin",
+      "parent": "left_thigh",
+      "rest_translation": [
+        0,
+        -0.42,
+        0
+      ],
+      "rotation_limits": [
+        [
+          0,
+          150
+        ],
+        [
+          -8,
+          8
+        ],
+        [
+          -8,
+          8
+        ]
+      ]
+    },
+    {
+      "name": "left_foot",
+      "parent": "left_shin",
+      "rest_translation": [
+        0,
+        -0.42,
+        0.04
+      ],
+      "rotation_limits": null
+    },
+    {
+      "name": "right_thigh",
+      "parent": "pelvis",
+      "rest_translation": [
+        0.1,
+        -0.08,
+        0
+      ],
+      "rotation_limits": [
+        [
+          -100,
+          100
+        ],
+        [
+          -35,
+          35
+        ],
+        [
+          -45,
+          45
+        ]
+      ]
+    },
+    {
+      "name": "right_shin",
+      "parent": "right_thigh",
+      "rest_translation": [
+        0,
+        -0.42,
+        0
+      ],
+      "rotation_limits": [
+        [
+          0,
+          150
+        ],
+        [
+          -8,
+          8
+        ],
+        [
+          -8,
+          8
+        ]
+      ]
+    },
+    {
+      "name": "right_foot",
+      "parent": "right_shin",
+      "rest_translation": [
+        0,
+        -0.42,
+        0.04
+      ],
+      "rotation_limits": null
+    }
+  ]
+}
