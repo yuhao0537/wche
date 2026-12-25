@@ -1,6 +1,6 @@
 from PIL import Image
 
-from aigirl3d.demo import build_demo_scene
+from aigirl3d.demo import DEFAULT_STORY, build_demo_scene
 from aigirl3d.render import render_scene_gif
 from aigirl3d.script import load_story_json, scene_from_dict
 
@@ -14,7 +14,7 @@ def test_demo_scene_contains_two_characters_and_prop():
 
 def test_json_story_compiles_and_renders(tmp_path):
     scene, duration, title = load_story_json(
-        __import__("aigirl3d.demo", fromlist=["DEFAULT_STORY"]).DEFAULT_STORY
+        DEFAULT_STORY
     )
     assert duration == 4.0
     assert title == "The Letter"
