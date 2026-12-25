@@ -11,7 +11,7 @@ from .pose import Pose
 from .prop import PropRuntime
 from .scene import SceneRuntime
 from .skeleton import Bone, Skeleton
-from .story import AttachProp, DialogueLine, EmitEvent, FaceCharacter, MotionTransition, MoveTo, StoryTimeline, TimelineAction, TransferProp
+from .story import ApproachCharacter, AttachProp, DialogueLine, EmitEvent, FaceCharacter, FacialExpression, MotionTransition, MoveTo, PoseGesture, ReachForProp, StoryTimeline, TimelineAction, TransferProp
 
 __all__ = [
     "AnimationClip",
@@ -27,6 +27,10 @@ __all__ = [
     "Pose",
     "PropRuntime",
     "AttachProp",
+    "ApproachCharacter",
+    "PoseGesture",
+    "ReachForProp",
+    "FacialExpression",
     "TransferProp",
     "DialogueLine",
     "ProceduralGait",
