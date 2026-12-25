@@ -67,6 +67,16 @@ class MotionStateMachine:
         self.transition_duration = fade
         self.transition_elapsed = 0.0
 
+    def _advance_and_sample(self, name: str, delta: float, skeleton: Skeleton) -> Pose:
+        clip, loop = self._states[name]
+        time = self._times[name] + delta
+        if loop and clip.duration > 0.0:
+            time %= clip.duration
+        else:
+            time = min(time, clip.duration)
+        self._times[name] = time
+        return clip.sample(skeleton, time, loop=loop)
+
     def update(self, dt: float, skeleton: Skeleton) -> Pose:
         if not isinstance(skeleton, Skeleton):
             raise TypeError("skeleton must be a Skeleton")
@@ -77,17 +87,13 @@ class MotionStateMachine:
             raise RuntimeError("No motion state has been started")
 
         source_name = self.current_state
-        source_clip, source_loop = self._states[source_name]
-        self._times[source_name] += delta
-        source_pose = source_clip.sample(skeleton, self._times[source_name], loop=source_loop)
+        source_pose = self._advance_and_sample(source_name, delta, skeleton)
 
         if not self.transitioning:
             return source_pose
 
         target_name = self.target_state
-        target_clip, target_loop = self._states[target_name]
-        self._times[target_name] += delta
-        target_pose = target_clip.sample(skeleton, self._times[target_name], loop=target_loop)
+        target_pose = self._advance_and_sample(target_name, delta, skeleton)
         self.transition_elapsed = min(self.transition_elapsed + delta, self.transition_duration)
         weight = self.transition_elapsed / self.transition_duration
         result = blend_poses(skeleton, source_pose, target_pose, weight)
