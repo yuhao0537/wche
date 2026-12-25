@@ -18,6 +18,10 @@ class SceneRuntime:
         key = character.character_id
         if key in self.characters:
             raise ValueError(f"Character already exists: {key}")
+        if character.motion is not None and any(
+            existing.motion is character.motion for existing in self.characters.values()
+        ):
+            raise ValueError("Each character must own an independent motion state machine")
         self.characters[key] = character
 
     def remove_character(self, character_id: str) -> CharacterRuntime:
