@@ -175,8 +175,11 @@ class StoryTimeline:
 
 
 __all__ = ["TimelineAction", "MoveTo", "FaceCharacter", "MotionTransition", "EmitEvent", "AttachProp", "TransferProp", "DialogueLine", "StoryTimeline"]
-\n
-\n\n@dataclass
+
+
+
+
+@dataclass
 class AttachProp(TimelineAction):
     """Attach a free prop to one character hand at the action start."""
     prop_id: str = ""
@@ -233,20 +236,18 @@ class TransferProp(TimelineAction):
         prop = scene.get_prop(self.prop_id)
         if prop.holder_id != self.giver_id:
             raise RuntimeError(f"{self.giver_id} does not hold prop {self.prop_id}")
-        giver_hand = scene.get_character(self.giver_id).world_transforms().get(prop.hand_bone)
         receiver = scene.get_character(self.receiver_id)
         if self.receiver_hand_bone not in receiver.skeleton.bones:
             raise ValueError(f"Unknown receiver hand bone: {self.receiver_hand_bone}")
         receiver_hand = receiver.world_transforms()[self.receiver_hand_bone]
         giver_position = prop.world_transform(scene).position
-        receiver_position = receiver_hand.position + __import__("aigirl3d.math3d", fromlist=["quat_rotate"]).quat_rotate(
-            receiver_hand.rotation, self.local_offset
-        )
+        receiver_position = receiver_hand.position + quat_rotate(receiver_hand.rotation, self.local_offset)
         distance = float(np.linalg.norm(giver_position - receiver_position))
         if distance > self.max_distance:
             raise RuntimeError(
                 f"Characters are too far apart to transfer {self.prop_id}: {distance:.3f}m"
             )
+        prop.release(scene)
         prop.attach(scene, self.receiver_id, self.receiver_hand_bone, self.local_offset)
         scene.emit_event("prop_transferred", {
             "prop_id": self.prop_id, "giver_id": self.giver_id,
