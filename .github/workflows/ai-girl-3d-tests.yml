@@ -1,0 +1,27 @@
+name: Python tests
+
+on:
+  push:
+    paths:
+      - "AI-Girl-3D/**"
+      - ".github/workflows/ai-girl-3d-tests.yml"
+  pull_request:
+    paths:
+      - "AI-Girl-3D/**"
+      - ".github/workflows/ai-girl-3d-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: AI-Girl-3D
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -U pip
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - run: python examples/stand_pose.py
