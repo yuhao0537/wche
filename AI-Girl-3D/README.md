@@ -4,7 +4,7 @@ CPU-first, renderer-independent humanoid skeleton and motion runtime foundation.
 
 The project is designed so that the core can calculate humanoid transforms on a normal CPU without a GPU, renderer, Blender runtime or window.
 
-## Current milestone: skeleton and kinematics core
+## Current milestone: skeleton, kinematics and basic motion playback
 
 Implemented:
 - Named humanoid bone hierarchy with one-root, parent-reference and cycle validation.
@@ -13,9 +13,11 @@ Implemented:
 - Pose data with root translation and local bone rotations.
 - Forward kinematics (FK), producing a world-space position and rotation for every bone.
 - JSON load/save helpers for skeletons and poses.
+- Keyframe animation clips with quaternion interpolation and root translation blending.
+- Deterministic animation player with play, pause, resume, stop, seek, looping and playback speed.
 - A 20-bone starter humanoid, sample JSON rig, console example and automated tests.
 
-Not implemented yet: inverse kinematics (IK), layered/additive animation blending, procedural gait generation, physics/contact solving, balance, mesh skinning, GLB import/export, rendering or AI orchestration. These are later milestones, not hidden dependencies.
+Not implemented yet: animation state machines and cross-fades, layered/additive animation blending, inverse kinematics (IK), procedural gait generation, physics/contact solving, balance, mesh skinning, GLB import/export, rendering or AI orchestration. These remain later milestones, not hidden dependencies.
 
 ## Project layout
 
@@ -107,7 +109,7 @@ print(world["head"].rotation)  # quaternion (w, x, y, z)
 ## Architecture roadmap
 
 1. **Skeleton core (current):** hierarchy, quaternion math, joint limits, FK, JSON I/O.
-2. **Motion system:** authored keyframe clips, interpolation, blending, procedural gait and transitions.
+2. **Motion system (in progress):** authored keyframe clips, interpolation, pose blending and deterministic playback are implemented. Next: state machines, cross-fades, layered motion and procedural gait.
 3. **CPU physics:** fixed-step rigid-body dynamics, collision/contact, joint constraints, center of mass and balance. Physics will remain behind a replaceable adapter.
 4. **Character binding:** mesh/skin binding, GLB import/export and offline Blender tooling.
 5. **AI Director:** validated high-level action schema, timeline planner and action API.
