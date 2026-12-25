@@ -1,0 +1,26 @@
+{
+  "title": "The Letter",
+  "duration": 4.0,
+  "characters": [
+    {"id": "Alice", "position": [-0.25, 0.0, 0.0]},
+    {"id": "Bob", "position": [0.35, 0.0, 0.0]}
+  ],
+  "props": [
+    {"id": "letter", "position": [0.0, 1.1, 0.0]}
+  ],
+  "actions": [
+    {"type": "approach", "start": 0.0, "duration": 1.0, "character": "Bob", "target": "Alice", "distance": 0.8},
+    {"type": "face", "start": 0.0, "duration": 0.8, "character": "Alice", "target": "Bob"},
+    {"type": "face", "start": 0.0, "duration": 0.8, "character": "Bob", "target": "Alice"},
+    {"type": "reach", "start": 0.8, "duration": 0.7, "character": "Alice", "prop": "letter", "target_rotations": {"right_upper_arm": [0, -55, 0], "right_forearm": [0, 0, -28]}},
+    {"type": "attach", "start": 1.5, "prop": "letter", "character": "Alice", "hand": "right_hand"},
+    {"type": "expression", "start": 1.0, "duration": 0.4, "character": "Alice", "weights": {"warm_smile": 0.85}},
+    {"type": "dialogue", "start": 1.1, "duration": 1.1, "speaker": "Alice", "text": "I wanted you to have this.", "emotion": "warm"},
+    {"type": "reach", "start": 2.0, "duration": 0.6, "character": "Bob", "prop": "letter", "target_rotations": {"left_upper_arm": [0, 55, 0], "left_forearm": [0, 0, 30]}},
+    {"type": "transfer", "start": 2.6, "prop": "letter", "giver": "Alice", "receiver": "Bob", "hand": "left_hand", "max_distance": 1.5},
+    {"type": "pose", "start": 2.6, "duration": 0.7, "character": "Alice", "target_rotations": {"right_upper_arm": [0, 0, 0], "right_forearm": [0, 0, 0]}},
+    {"type": "pose", "start": 2.6, "duration": 0.7, "character": "Bob", "target_rotations": {"left_upper_arm": [0, 0, 0], "left_forearm": [0, 0, 0]}},
+    {"type": "expression", "start": 2.6, "duration": 0.4, "character": "Bob", "weights": {"happy": 0.9}},
+    {"type": "dialogue", "start": 2.8, "duration": 1.0, "speaker": "Bob", "text": "I'll treasure it. Thank you.", "emotion": "happy"}
+  ]
+}
