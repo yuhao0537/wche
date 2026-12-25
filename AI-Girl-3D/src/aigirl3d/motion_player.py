@@ -18,7 +18,7 @@ class AnimationPlayer:
     def __init__(self, clip: AnimationClip | None = None, *, loop: bool = False, speed: float = 1.0):
         self.clip: AnimationClip | None = None
         self.loop = bool(loop)
-        self.speed = self._validate_speed(speed)
+        self._speed = self._validate_speed(speed)
         self.time = 0.0
         self.playing = False
         if clip is not None:
@@ -30,6 +30,14 @@ class AnimationPlayer:
         if not math.isfinite(value) or value <= 0.0:
             raise ValueError("Playback speed must be finite and greater than zero")
         return value
+
+    @property
+    def speed(self) -> float:
+        return self._speed
+
+    @speed.setter
+    def speed(self, value: float) -> None:
+        self._speed = self._validate_speed(value)
 
     def play(self, clip: AnimationClip | None = None, *, restart: bool = True) -> None:
         if clip is not None:
