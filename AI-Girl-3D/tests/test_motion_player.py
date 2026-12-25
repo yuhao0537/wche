@@ -56,7 +56,7 @@ def test_speed_and_validation():
     player.update(0.25, rig)
     assert player.time == pytest.approx(0.5)
     with pytest.raises(ValueError):
-        player.speed = player._validate_speed(0)
+        player.speed = 0
     with pytest.raises(ValueError):
         player.update(-0.1, rig)
     with pytest.raises(ValueError):
