@@ -34,6 +34,7 @@ AI-Girl-3D/
 │   ├── procedural_gait.py
 │   ├── state_machine.py
 │   ├── story_scene.py
+│   ├── prop_handoff.py
 │   └── stand_pose.py
 ├── src/aigirl3d/
 │   ├── __init__.py
