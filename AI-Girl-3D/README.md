@@ -25,6 +25,7 @@ AI-Girl-3D/
 │   └── humanoid_starter.json
 ├── examples/
 │   ├── export_pose.py
+│   ├── play_clip.py
 │   └── stand_pose.py
 ├── src/aigirl3d/
 │   ├── __init__.py
@@ -60,6 +61,7 @@ python -m pip install -U pip
 pip install -e ".[dev]"
 pytest -q
 python examples/stand_pose.py
+python examples/play_clip.py
 python examples/export_pose.py
 ```
 
