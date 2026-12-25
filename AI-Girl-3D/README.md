@@ -1,41 +1,114 @@
 # AI-Girl-3D
 
-CPU-first, renderer-independent humanoid motion engine.
+CPU-first, renderer-independent humanoid skeleton and motion runtime foundation.
 
-## Architecture
+The project is designed so that the core can calculate humanoid transforms on a normal CPU without a GPU, renderer, Blender runtime or window.
 
-- Humanoid skeleton is the stable contract between motion, physics, character assets and AI.
-- Hybrid motion: authored keyframes + procedural motion layers + blending.
-- Physics is a separate fixed-step subsystem: rigid bodies, collision/contact, joint constraints, balance and secondary motion.
-- The runtime computes transforms and motion data without requiring a renderer or GPU.
-- AI emits validated high-level action scripts; it does not invent arbitrary joint rotations.
+## Current milestone: skeleton and kinematics core
 
-## Milestones
+Implemented:
+- Named humanoid bone hierarchy with one-root, parent-reference and cycle validation.
+- Rest-pose offsets and optional per-axis XYZ Euler rotation limits.
+- Quaternion utilities: normalization, multiplication, vector rotation and spherical interpolation (slerp).
+- Pose data with root translation and local bone rotations.
+- Forward kinematics (FK), producing a world-space position and rotation for every bone.
+- JSON load/save helpers for skeletons and poses.
+- A 20-bone starter humanoid, sample JSON rig, console example and automated tests.
 
-1. **Skeleton core (current):** skeleton schema, quaternion math, joint limits, forward kinematics, JSON pose I/O and tests.
-2. Motion library: keyframes, interpolation, blending, procedural gait and transitions.
-3. Physics: fixed-step simulation, rigid bodies, contacts, collisions, center-of-mass and balance control.
-4. Character binding: mesh/skin binding, GLB import/export and offline Blender tooling.
-5. AI Director: typed action schema, timeline planner, validation and action API.
-6. Voice integration: TTS/ASR events, visemes, emotion and LLM adapter.
+Not implemented yet: inverse kinematics (IK), animation clips, motion blending, gait generation, physics/contact solving, balance, mesh skinning, GLB import/export, rendering or AI orchestration. These are later milestones, not hidden dependencies.
 
-## Install
+## Project layout
 
-Python 3.10+ and NumPy are required.
-
-```bash
-python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -e ".[dev]"
-pytest
-python examples/stand_pose.py
+```text
+AI-Girl-3D/
+├── config/
+│   └── humanoid_starter.json
+├── examples/
+│   ├── export_pose.py
+│   └── stand_pose.py
+├── src/aigirl3d/
+│   ├── __init__.py
+│   ├── humanoid.py
+│   ├── io.py
+│   ├── kinematics.py
+│   ├── math3d.py
+│   ├── pose.py
+│   └── skeleton.py
+├── tests/
+│   ├── test_io.py
+│   ├── test_kinematics.py
+│   └── test_math3d.py
+├── pyproject.toml
+└── README.md
 ```
 
-## Coordinate convention
+## Requirements
 
-Right-handed; +Y up, +Z forward, +X character-right. Quaternions use (w,x,y,z). Bone translations are parent-local. Public Euler inputs are degrees.
+- Python 3.10+
+- NumPy 1.24+
+- pytest 7.4+ (development/test extra)
 
-## Scope of this milestone
+## Install and test
 
-This is a small, testable kinematics foundation, not yet a complete animation/physics engine. It does not yet implement inverse kinematics, collision detection, contact solving, balance, skinning, mesh import or rendering. Advanced CPU physics will be added behind a separate interface in milestone 3.
+Run these commands from the `AI-Girl-3D` directory.
+
+Windows PowerShell:
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -U pip
+pip install -e ".[dev]"
+pytest -q
+python examples/stand_pose.py
+python examples/export_pose.py
+```
+
+macOS / Linux:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip
+pip install -e ".[dev]"
+pytest -q
+python examples/stand_pose.py
+python examples/export_pose.py
+```
+
+The export example writes `output/humanoid_skeleton.json` and `output/stand_pose.json`.
+
+## Quick API example
+
+```python
+from aigirl3d.humanoid import make_starter_humanoid
+from aigirl3d.pose import Pose
+from aigirl3d.kinematics import forward_kinematics
+
+skeleton = make_starter_humanoid()
+pose = Pose()
+pose.set_euler(skeleton, "head", [0, 10, 0])
+world = forward_kinematics(skeleton, pose)
+
+print(world["head"].position)
+print(world["head"].rotation)  # quaternion (w, x, y, z)
+```
+
+## Coordinate and transform conventions
+
+- Right-handed coordinate system.
+- +Y is up, +Z is forward, +X is character-right.
+- Quaternion storage order is `(w, x, y, z)`.
+- Euler inputs and joint limits are degrees.
+- A bone's `rest_translation` is relative to its parent.
+- `Pose.root_translation` translates the skeleton root in world space.
+- FK returns world-space joint transforms; it does not calculate mesh vertices.
+
+## Architecture roadmap
+
+1. **Skeleton core (current):** hierarchy, quaternion math, joint limits, FK, JSON I/O.
+2. **Motion system:** authored keyframe clips, interpolation, blending, procedural gait and transitions.
+3. **CPU physics:** fixed-step rigid-body dynamics, collision/contact, joint constraints, center of mass and balance. Physics will remain behind a replaceable adapter.
+4. **Character binding:** mesh/skin binding, GLB import/export and offline Blender tooling.
+5. **AI Director:** validated high-level action schema, timeline planner and action API.
+6. **Voice integration:** speech events, visemes, emotion and LLM adapter.
+
+The AI layer will issue validated semantic actions; it will not directly write arbitrary bone rotations. The renderer, voice stack and LLM remain optional adapters around the core.
