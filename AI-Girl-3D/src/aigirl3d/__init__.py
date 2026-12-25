@@ -2,6 +2,7 @@
 
 from .kinematics import Transform, forward_kinematics
 from .motion import AnimationClip, Keyframe, blend_poses
+from .motion_layers import blend_pose_layer
 from .motion_player import AnimationPlayer
 from .motion_state import MotionStateMachine
 from .pose import Pose
@@ -16,6 +17,7 @@ __all__ = [
     "Pose",
     "Skeleton",
     "Transform",
+    "blend_pose_layer",
     "blend_poses",
     "forward_kinematics",
 ]
