@@ -174,4 +174,117 @@ class StoryTimeline:
         self._last_time = timestamp
 
 
-__all__ = ["TimelineAction", "MoveTo", "FaceCharacter", "MotionTransition", "EmitEvent", "StoryTimeline"]
+__all__ = ["TimelineAction", "MoveTo", "FaceCharacter", "MotionTransition", "EmitEvent", "AttachProp", "TransferProp", "DialogueLine", "StoryTimeline"]
+\n
+\n\n@dataclass
+class AttachProp(TimelineAction):
+    """Attach a free prop to one character hand at the action start."""
+    prop_id: str = ""
+    character_id: str = ""
+    hand_bone: str = "right_hand"
+    local_offset: object = (0.0, 0.0, 0.0)
+    _triggered: bool = field(default=False, init=False, repr=False)
+
+    def __post_init__(self):
+        super().__post_init__()
+        if not self.prop_id or not self.character_id:
+            raise ValueError("AttachProp requires prop_id and character_id")
+        self.local_offset = vec3(self.local_offset)
+
+    def apply(self, scene, time: float) -> None:
+        if self._triggered or time < self.start:
+            return
+        prop = scene.get_prop(self.prop_id)
+        if prop.is_held:
+            raise RuntimeError(f"Prop {self.prop_id} is already held")
+        prop.attach(scene, self.character_id, self.hand_bone, self.local_offset)
+        scene.emit_event("prop_attached", {
+            "prop_id": self.prop_id, "character_id": self.character_id,
+            "hand_bone": self.hand_bone,
+        })
+        self._triggered = True
+
+
+@dataclass
+class TransferProp(TimelineAction):
+    """Atomically transfer a prop from one character to another."""
+    prop_id: str = ""
+    giver_id: str = ""
+    receiver_id: str = ""
+    receiver_hand_bone: str = "right_hand"
+    local_offset: object = (0.0, 0.0, 0.0)
+    max_distance: float = 1.5
+    _triggered: bool = field(default=False, init=False, repr=False)
+
+    def __post_init__(self):
+        super().__post_init__()
+        if not self.prop_id or not self.giver_id or not self.receiver_id:
+            raise ValueError("TransferProp requires prop_id, giver_id and receiver_id")
+        if self.giver_id == self.receiver_id:
+            raise ValueError("A character cannot transfer a prop to itself")
+        self.local_offset = vec3(self.local_offset)
+        self.max_distance = float(self.max_distance)
+        if not math.isfinite(self.max_distance) or self.max_distance <= 0.0:
+            raise ValueError("max_distance must be finite and positive")
+
+    def apply(self, scene, time: float) -> None:
+        if self._triggered or time < self.start:
+            return
+        prop = scene.get_prop(self.prop_id)
+        if prop.holder_id != self.giver_id:
+            raise RuntimeError(f"{self.giver_id} does not hold prop {self.prop_id}")
+        giver_hand = scene.get_character(self.giver_id).world_transforms().get(prop.hand_bone)
+        receiver = scene.get_character(self.receiver_id)
+        if self.receiver_hand_bone not in receiver.skeleton.bones:
+            raise ValueError(f"Unknown receiver hand bone: {self.receiver_hand_bone}")
+        receiver_hand = receiver.world_transforms()[self.receiver_hand_bone]
+        giver_position = prop.world_transform(scene).position
+        receiver_position = receiver_hand.position + __import__("aigirl3d.math3d", fromlist=["quat_rotate"]).quat_rotate(
+            receiver_hand.rotation, self.local_offset
+        )
+        distance = float(np.linalg.norm(giver_position - receiver_position))
+        if distance > self.max_distance:
+            raise RuntimeError(
+                f"Characters are too far apart to transfer {self.prop_id}: {distance:.3f}m"
+            )
+        prop.attach(scene, self.receiver_id, self.receiver_hand_bone, self.local_offset)
+        scene.emit_event("prop_transferred", {
+            "prop_id": self.prop_id, "giver_id": self.giver_id,
+            "receiver_id": self.receiver_id,
+        })
+        self._triggered = True
+
+
+@dataclass
+class DialogueLine(TimelineAction):
+    """Timed dialogue cue; emits events but does not synthesize audio."""
+    speaker_id: str = ""
+    text: str = ""
+    emotion: str | None = None
+    voice: str | None = None
+    _started: bool = field(default=False, init=False, repr=False)
+    _finished: bool = field(default=False, init=False, repr=False)
+
+    def __post_init__(self):
+        super().__post_init__()
+        if not isinstance(self.speaker_id, str) or not self.speaker_id.strip():
+            raise ValueError("DialogueLine requires a speaker_id")
+        if not isinstance(self.text, str) or not self.text.strip():
+            raise ValueError("DialogueLine text cannot be empty")
+        self.speaker_id = self.speaker_id.strip()
+        self.text = self.text.strip()
+
+    def apply(self, scene, time: float) -> None:
+        if not self._started and time >= self.start:
+            scene.get_character(self.speaker_id)
+            scene.emit_event("dialogue_started", {
+                "speaker_id": self.speaker_id, "text": self.text,
+                "emotion": self.emotion, "voice": self.voice,
+                "duration": self.duration,
+            })
+            self._started = True
+        if self._started and not self._finished and time >= self.end:
+            scene.emit_event("dialogue_finished", {
+                "speaker_id": self.speaker_id, "text": self.text,
+            })
+            self._finished = True
