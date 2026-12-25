@@ -7,10 +7,10 @@ from .motion_layers import blend_pose_layer
 from .motion_gait import ProceduralGait
 from .motion_player import AnimationPlayer
 from .motion_state import MotionStateMachine
-from .pose import Pose
+from .pose import Pose\nfrom .prop import PropRuntime
 from .scene import SceneRuntime
 from .skeleton import Bone, Skeleton
-from .story import EmitEvent, FaceCharacter, MotionTransition, MoveTo, StoryTimeline, TimelineAction
+from .story import AttachProp, DialogueLine, EmitEvent, FaceCharacter, MotionTransition, MoveTo, StoryTimeline, TimelineAction, TransferProp
 
 __all__ = [
     "AnimationClip",
@@ -23,7 +23,7 @@ __all__ = [
     "MotionStateMachine",
     "MotionTransition",
     "MoveTo",
-    "Pose",
+    "Pose",\n    "PropRuntime",\n    "AttachProp",\n    "TransferProp",\n    "DialogueLine",
     "ProceduralGait",
     "SceneRuntime",
     "Skeleton",
