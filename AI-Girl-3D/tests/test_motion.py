@@ -77,3 +77,19 @@ def test_clip_rejects_pose_for_different_skeleton():
 
     with pytest.raises(ValueError):
         clip.sample(rig, 0.0)
+
+
+
+def test_looping_clip_interpolates_before_first_keyframe():
+    rig = make_starter_humanoid()
+    clip = AnimationClip(
+        "offset_loop",
+        [Keyframe(0.25, _pose(0.0)), Keyframe(1.25, _pose(1.0))],
+        duration=2.0,
+    )
+
+    assert np.allclose(clip.sample(rig, 0.0, loop=True).root_translation, [0.25, 0, 0])
+    assert np.allclose(
+        clip.sample(rig, 0.0, loop=True).root_translation,
+        clip.sample(rig, 2.0, loop=True).root_translation,
+    )
