@@ -9,7 +9,7 @@ class SceneRuntime:
     """A shared deterministic clock and registry for independent characters."""
 
     def __init__(self):
-        self.characters: dict[str, CharacterRuntime] = {}
+        self.characters: dict[str, CharacterRuntime] = {}\n        self.props = {}
         self.time = 0.0
         self.timeline = None
         self._events: list[dict] = []
