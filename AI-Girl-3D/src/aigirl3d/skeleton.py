@@ -43,15 +43,17 @@ class Skeleton:
         if len(self.bones) != len(bones):
             raise ValueError("Bone names must be unique")
         roots = [bone for bone in bones if bone.parent is None]
-        if len(roots) != 1:
+        if len(roots) > 1:
             raise ValueError("Skeleton must contain exactly one root bone")
         for bone in bones:
             if bone.parent is not None and bone.parent not in self.bones:
                 raise ValueError(f"{bone.name}: unknown parent {bone.parent}")
             if bone.parent == bone.name:
                 raise ValueError(f"{bone.name}: cannot parent itself")
-        self.root_name = roots[0].name
+        self.root_name = roots[0].name if roots else None
         self.order = self._topological_order()
+        if self.root_name is None:
+            raise ValueError("Skeleton must contain exactly one root bone")
 
     def _topological_order(self) -> list[str]:
         order: list[str] = []
