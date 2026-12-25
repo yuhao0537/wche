@@ -1,5 +1,7 @@
-from .skeleton import Bone, Skeleton
-from .pose import Pose
-from .kinematics import forward_kinematics
+"""CPU-first, renderer-independent humanoid motion foundations."""
 
-__all__ = ["Bone", "Skeleton", "Pose", "forward_kinematics"]
+from .kinematics import Transform, forward_kinematics
+from .pose import Pose
+from .skeleton import Bone, Skeleton
+
+__all__ = ["Bone", "Skeleton", "Pose", "Transform", "forward_kinematics"]
