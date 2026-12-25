@@ -6,7 +6,7 @@ from typing import Callable
 
 import numpy as np
 
-from .math3d import quat_from_euler_xyz_degrees, quat_rotate, quat_slerp, vec3
+from .math3d import quat_from_euler_xyz_degrees, quat_rotate, quat_slerp, vec3\nfrom .pose import Pose
 
 
 def _finite_time(value: float, label: str) -> float:
@@ -174,7 +174,7 @@ class StoryTimeline:
         self._last_time = timestamp
 
 
-__all__ = ["TimelineAction", "MoveTo", "FaceCharacter", "MotionTransition", "EmitEvent", "AttachProp", "TransferProp", "DialogueLine", "StoryTimeline"]
+__all__ = ["TimelineAction", "MoveTo", "FaceCharacter", "MotionTransition", "EmitEvent", "AttachProp", "TransferProp", "DialogueLine", "ApproachCharacter", "PoseGesture", "FacialExpression", "StoryTimeline"]
 
 
 
@@ -289,3 +289,136 @@ class DialogueLine(TimelineAction):
                 "speaker_id": self.speaker_id, "text": self.text,
             })
             self._finished = True
+
+
+@dataclass
+class ApproachCharacter(TimelineAction):
+    """Move an actor to a target-relative staging point."""
+    character_id: str = ""
+    target_id: str = ""
+    distance: float = 0.85
+    _origin: object = field(default=None, init=False, repr=False)
+    _destination: object = field(default=None, init=False, repr=False)
+
+    def __post_init__(self):
+        super().__post_init__()
+        if not self.character_id or not self.target_id or self.character_id == self.target_id:
+            raise ValueError("ApproachCharacter requires two different character IDs")
+        self.distance = float(self.distance)
+        if not math.isfinite(self.distance) or self.distance <= 0.0:
+            raise ValueError("Approach distance must be finite and positive")
+
+    def activate(self, scene) -> None:
+        super().activate(scene)
+        actor = scene.get_character(self.character_id)
+        target = scene.get_character(self.target_id)
+        delta = actor.world.position - target.world.position
+        planar = delta[[0, 2]]
+        length = float(np.linalg.norm(planar))
+        if length < 1e-9:
+            direction = np.array([0.0, 0.0, 1.0])
+        else:
+            direction = planar / length
+        self._origin = actor.world.position.copy()
+        self._destination = target.world.position.copy()
+        self._destination[[0, 2]] += direction * self.distance
+
+    def apply(self, scene, time: float) -> None:
+        actor = scene.get_character(self.character_id)
+        scene.get_character(self.target_id)
+        if self._origin is None:
+            self.activate(scene)
+        amount = 1.0 if self.duration == 0.0 else float(np.clip((time - self.start) / self.duration, 0.0, 1.0))
+        actor.set_world_transform(position=self._origin + (self._destination - self._origin) * _smoothstep(amount))
+
+
+@dataclass
+class PoseGesture(TimelineAction):
+    """Smoothly override selected local bone rotations over the base motion."""
+    character_id: str = ""
+    target_rotations: dict = field(default_factory=dict)
+    easing: str = "smooth"
+    _origin_rotations: dict = field(default_factory=dict, init=False, repr=False)
+
+    def __post_init__(self):
+        super().__post_init__()
+        if not isinstance(self.character_id, str) or not self.character_id:
+            raise ValueError("PoseGesture requires a character_id")
+        if not isinstance(self.target_rotations, dict) or not self.target_rotations:
+            raise ValueError("PoseGesture requires target_rotations")
+        if self.easing not in ("linear", "smooth"):
+            raise ValueError("easing must be 'linear' or 'smooth'")
+        self.target_rotations = {
+            name: quat_from_euler_xyz_degrees(angles)
+            for name, angles in self.target_rotations.items()
+        }
+
+    def activate(self, scene) -> None:
+        super().activate(scene)
+        character = scene.get_character(self.character_id)
+        unknown = set(self.target_rotations) - set(character.skeleton.bones)
+        if unknown:
+            raise ValueError(f"Unknown gesture bones: {sorted(unknown)}")
+        self._origin_rotations = {
+            name: character.pose.get_rotation(name)
+            for name in self.target_rotations
+        }
+
+    def apply(self, scene, time: float) -> None:
+        character = scene.get_character(self.character_id)
+        if not self._activated:
+            self.activate(scene)
+        amount = 1.0 if self.duration == 0.0 else float(np.clip((time - self.start) / self.duration, 0.0, 1.0))
+        if self.easing == "smooth":
+            amount = _smoothstep(amount)
+        pose = Pose.from_dict(character.pose.to_dict())
+        for name, target in self.target_rotations.items():
+            pose.set_rotation(character.skeleton, name, quat_slerp(self._origin_rotations[name], target, amount))
+        character.set_pose(pose)
+
+
+@dataclass
+class FacialExpression(TimelineAction):
+    """Timed semantic facial-expression weights for a future face renderer."""
+    character_id: str = ""
+    weights: dict = field(default_factory=dict)
+    _origin: dict = field(default_factory=dict, init=False, repr=False)
+
+    def __post_init__(self):
+        super().__post_init__()
+        if not isinstance(self.character_id, str) or not self.character_id:
+            raise ValueError("FacialExpression requires a character_id")
+        if not isinstance(self.weights, dict) or not self.weights:
+            raise ValueError("FacialExpression requires expression weights")
+        clean = {}
+        for name, value in self.weights.items():
+            amount = float(value)
+            if not isinstance(name, str) or not name or not math.isfinite(amount) or not 0.0 <= amount <= 1.0:
+                raise ValueError("Expression names must be non-empty and weights must be in [0, 1]")
+            clean[name] = amount
+        self.weights = clean
+
+    def activate(self, scene) -> None:
+        super().activate(scene)
+        character = scene.get_character(self.character_id)
+        self._origin = dict(character.expressions)
+
+    def apply(self, scene, time: float) -> None:
+        character = scene.get_character(self.character_id)
+        if not self._activated:
+            self.activate(scene)
+        amount = 1.0 if self.duration == 0.0 else _smoothstep((time - self.start) / self.duration)
+        names = set(self._origin) | set(self.weights)
+        character.expressions = {
+            name: float(np.clip(
+                self._origin.get(name, 0.0) +
+                (self.weights.get(name, 0.0) - self._origin.get(name, 0.0)) * amount,
+                0.0, 1.0
+            ))
+            for name in names
+        }
+        if time >= self.end and not getattr(self, "_event_emitted", False):
+            scene.emit_event("expression_changed", {
+                "character_id": self.character_id, "weights": dict(character.expressions)
+            })
+            self._event_emitted = True
