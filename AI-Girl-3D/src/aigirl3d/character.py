@@ -48,6 +48,7 @@ class CharacterRuntime:
         self.pose = Pose.from_dict((pose or Pose()).to_dict())
         self.pose.validate(self.skeleton)
         self.motion = motion
+        self.expressions: dict[str, float] = {}
         self.world = WorldTransform(position, rotation)
 
     def update(self, dt: float) -> Pose:
