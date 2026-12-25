@@ -6,7 +6,7 @@ from typing import Callable
 
 import numpy as np
 
-from .math3d import quat_from_euler_xyz_degrees, quat_slerp, vec3
+from .math3d import quat_from_euler_xyz_degrees, quat_rotate, quat_slerp, vec3
 
 
 def _finite_time(value: float, label: str) -> float:
