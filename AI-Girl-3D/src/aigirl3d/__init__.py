@@ -10,6 +10,7 @@ from .motion_state import MotionStateMachine
 from .pose import Pose
 from .scene import SceneRuntime
 from .skeleton import Bone, Skeleton
+from .story import EmitEvent, FaceCharacter, MotionTransition, MoveTo, StoryTimeline, TimelineAction
 
 __all__ = [
     "AnimationClip",
@@ -17,11 +18,17 @@ __all__ = [
     "Bone",
     "CharacterRuntime",
     "Keyframe",
+    "EmitEvent",
+    "FaceCharacter",
     "MotionStateMachine",
+    "MotionTransition",
+    "MoveTo",
     "Pose",
     "ProceduralGait",
     "SceneRuntime",
     "Skeleton",
+    "StoryTimeline",
+    "TimelineAction",
     "Transform",
     "WorldTransform",
     "blend_pose_layer",
