@@ -14,10 +14,10 @@ py -3.11 -m venv .venv
 python -m pip install -U pip
 pip install -e ".[dev]"
 pytest -q
-python -m aigirl3d --output output/first_short.gif
+python -m aigirl3d --script stories/letter_handoff.json --output output/first_short.gif
 ```
 
-The generated file is `output/first_short.gif`. Open it in a browser or image viewer. The demo shows Alice and Bob approaching, turning toward each other, reaching for a letter, transferring it, and speaking timed dialogue.
+The generated file is `output/first_short.gif`. Open it in a browser or image viewer. The bundled JSON story shows Alice and Bob approaching, turning toward each other, reaching for a letter, transferring it, and speaking timed dialogue. You can edit `stories/letter_handoff.json` or pass your own JSON story with `--script path/to/story.json`; supported action types are `approach`, `move`, `face`, `reach`, `pose`, `attach`, `transfer`, `dialogue`, and `expression`.
 
 You can also run the individual engineering examples:
 
