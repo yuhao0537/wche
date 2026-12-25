@@ -106,7 +106,7 @@ class AnimationClip:
                 span = self.duration - last_time + first_time
                 if span <= 0.0:
                     return _copy_pose(self.keyframes[0].pose)
-                offset = timestamp + self.duration - last_time if timestamp > last_time else timestamp + self.duration - last_time
+                offset = timestamp - last_time if timestamp > last_time else timestamp + self.duration - last_time
                 amount = offset / span
                 return blend_poses(
                     skeleton,
