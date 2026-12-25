@@ -17,7 +17,7 @@ Implemented:
 - Deterministic animation player with play, pause, resume, stop, seek, looping and playback speed.
 - A 20-bone starter humanoid, sample JSON rig, console example and automated tests.
 
-Not implemented yet: animation state machines and cross-fades, layered/additive animation blending, inverse kinematics (IK), procedural gait generation, physics/contact solving, balance, mesh skinning, GLB import/export, rendering or AI orchestration. These remain later milestones, not hidden dependencies.
+Not implemented yet: layered/additive animation blending, inverse kinematics (IK), procedural gait generation, physics/contact solving, balance, mesh skinning, GLB import/export, rendering or AI orchestration. These remain later milestones, not hidden dependencies.
 
 ## Project layout
 
@@ -28,12 +28,16 @@ AI-Girl-3D/
 ├── examples/
 │   ├── export_pose.py
 │   ├── play_clip.py
+│   ├── state_machine.py
 │   └── stand_pose.py
 ├── src/aigirl3d/
 │   ├── __init__.py
 │   ├── humanoid.py
 │   ├── io.py
 │   ├── kinematics.py
+│   ├── motion.py
+│   ├── motion_player.py
+│   ├── motion_state.py
 │   ├── math3d.py
 │   ├── pose.py
 │   └── skeleton.py
@@ -64,6 +68,7 @@ pip install -e ".[dev]"
 pytest -q
 python examples/stand_pose.py
 python examples/play_clip.py
+python examples/state_machine.py
 python examples/export_pose.py
 ```
 
@@ -109,7 +114,7 @@ print(world["head"].rotation)  # quaternion (w, x, y, z)
 ## Architecture roadmap
 
 1. **Skeleton core (current):** hierarchy, quaternion math, joint limits, FK, JSON I/O.
-2. **Motion system (in progress):** authored keyframe clips, interpolation, pose blending and deterministic playback are implemented. Next: state machines, cross-fades, layered motion and procedural gait.
+2. **Motion system (in progress):** authored keyframe clips, quaternion interpolation, pose blending, deterministic playback, named states and cross-fade transitions are implemented. Next: layered/additive motion and procedural gait.
 3. **CPU physics:** fixed-step rigid-body dynamics, collision/contact, joint constraints, center of mass and balance. Physics will remain behind a replaceable adapter.
 4. **Character binding:** mesh/skin binding, GLB import/export and offline Blender tooling.
 5. **AI Director:** validated high-level action schema, timeline planner and action API.
