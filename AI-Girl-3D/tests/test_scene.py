@@ -90,3 +90,14 @@ def test_character_rejects_invalid_pose_and_world_transform():
         character.set_pose(Pose(rotations={"not_a_bone": [1, 0, 0, 0]}))
     with pytest.raises(ValueError):
         character.set_world_transform(position=[0, float("nan"), 0])
+
+
+def test_scene_rejects_shared_motion_state_machine():
+    rig = make_starter_humanoid()
+    machine = MotionStateMachine()
+    machine.add_state("idle", constant_clip("idle", 0))
+    machine.start("idle")
+    scene = SceneRuntime()
+    scene.add_character(CharacterRuntime("first", rig, motion=machine))
+    with pytest.raises(ValueError, match="independent motion state machine"):
+        scene.add_character(CharacterRuntime("second", rig, motion=machine))
