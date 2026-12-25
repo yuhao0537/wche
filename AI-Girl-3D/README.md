@@ -12,9 +12,10 @@ Implemented:
 - JSON load/save helpers for skeletons and poses.
 - Keyframe clips, quaternion interpolation, deterministic playback and named motion states with cross-fade transitions.
 - Masked pose layers: gesture/head/upper-body overlays can affect selected bones while the base motion retains the remaining bones and root translation by default.
+- Deterministic procedural walk-cycle generator with alternating legs, knee bends, counter-swinging arms and subtle body bounce.
 - A 20-bone starter humanoid and automated tests.
 
-Not implemented yet: procedural walking, IK, foot locking, physics/contact solving, balance, mesh skinning, GLB import/export, rendering, script planning or video output. These are future milestones.
+Not implemented yet: contact-aware foot locking, IK, physics/contact solving, balance, mesh skinning, GLB import/export, rendering, script planning or video output. The current gait is a simple kinematic cycle, not physically grounded locomotion. These are future milestones.
 
 ## Project layout
 
@@ -24,6 +25,7 @@ AI-Girl-3D/
 ├── examples/
 │   ├── export_pose.py
 │   ├── play_clip.py
+│   ├── procedural_gait.py
 │   ├── state_machine.py
 │   └── stand_pose.py
 ├── src/aigirl3d/
@@ -33,6 +35,7 @@ AI-Girl-3D/
 │   ├── kinematics.py
 │   ├── math3d.py
 │   ├── motion.py
+│   ├── motion_gait.py
 │   ├── motion_layers.py
 │   ├── motion_player.py
 │   ├── motion_state.py
@@ -43,6 +46,7 @@ AI-Girl-3D/
 │   ├── test_kinematics.py
 │   ├── test_math3d.py
 │   ├── test_motion.py
+│   ├── test_motion_gait.py
 │   ├── test_motion_layers.py
 │   ├── test_motion_player.py
 │   └── test_motion_state.py
@@ -74,7 +78,7 @@ python examples/export_pose.py
 
 ## Roadmap
 
-1. **Motion quality:** procedural gait, foot contact/locking, turning and motion transitions.
+1. **Motion quality:** improve gait with foot contact/locking, IK, turning and motion transitions.
 2. **Multi-character runtime:** independent character pose/state instances with shared scene time and interaction events.
 3. **Story staging:** scene objects, character blocking, dialogue/action timeline and continuity checks.
 4. **Director and cameras:** convert a script into validated scene/action data, then plan coverage and cuts.
