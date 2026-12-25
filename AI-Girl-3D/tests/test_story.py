@@ -78,3 +78,17 @@ def test_timeline_rejects_backwards_time_and_invalid_actions():
         MoveTo(-1, 1, character_id="alice", destination=[0, 0, 0])
     with pytest.raises(ValueError):
         FaceCharacter(0, float("nan"), character_id="a", target_id="b")
+
+
+def test_scene_update_runs_attached_story_timeline_and_emits_events():
+    scene = make_scene()
+    timeline = StoryTimeline([
+        MoveTo(0.0, 1.0, character_id="alice", destination=[1, 0, 0]),
+        EmitEvent(0.5, 0.0, name="arrived_mid_scene"),
+    ])
+    scene.set_timeline(timeline)
+    scene.update(0.5)
+    assert scene.time == pytest.approx(0.5)
+    assert scene.drain_events()[0]["name"] == "arrived_mid_scene"
+    scene.update(0.5)
+    assert np.allclose(scene.get_character("alice").world.position, [1, 0, 0])
