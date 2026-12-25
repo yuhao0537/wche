@@ -1,30 +1,26 @@
 # AI-Girl-3D
 
-CPU-first, renderer-independent humanoid skeleton and motion runtime foundation.
+CPU-first, renderer-independent humanoid motion runtime foundation.
 
-The project is designed so that the core can calculate humanoid transforms on a normal CPU without a GPU, renderer, Blender runtime or window.
+The core calculates humanoid transforms and motion on a normal CPU without requiring a GPU, renderer, Blender runtime or window.
 
-## Current milestone: skeleton, kinematics and basic motion playback
+## Current milestone: skeleton, motion playback and layered poses
 
 Implemented:
-- Named humanoid bone hierarchy with one-root, parent-reference and cycle validation.
-- Rest-pose offsets and optional per-axis XYZ Euler rotation limits.
-- Quaternion utilities: normalization, multiplication, vector rotation and spherical interpolation (slerp).
-- Pose data with root translation and local bone rotations.
-- Forward kinematics (FK), producing a world-space position and rotation for every bone.
+- Validated humanoid bone hierarchy, rest-pose offsets and optional joint rotation limits.
+- Quaternion math, local poses and forward kinematics (FK).
 - JSON load/save helpers for skeletons and poses.
-- Keyframe animation clips with quaternion interpolation and root translation blending.
-- Deterministic animation player with play, pause, resume, stop, seek, looping and playback speed.
-- A 20-bone starter humanoid, sample JSON rig, console example and automated tests.
+- Keyframe clips, quaternion interpolation, deterministic playback and named motion states with cross-fade transitions.
+- Masked pose layers: gesture/head/upper-body overlays can affect selected bones while the base motion retains the remaining bones and root translation by default.
+- A 20-bone starter humanoid and automated tests.
 
-Not implemented yet: layered/additive animation blending, inverse kinematics (IK), procedural gait generation, physics/contact solving, balance, mesh skinning, GLB import/export, rendering or AI orchestration. These remain later milestones, not hidden dependencies.
+Not implemented yet: procedural walking, IK, foot locking, physics/contact solving, balance, mesh skinning, GLB import/export, rendering, script planning or video output. These are future milestones.
 
 ## Project layout
 
 ```text
 AI-Girl-3D/
-├── config/
-│   └── humanoid_starter.json
+├── config/humanoid_starter.json
 ├── examples/
 │   ├── export_pose.py
 │   ├── play_clip.py
@@ -35,31 +31,28 @@ AI-Girl-3D/
 │   ├── humanoid.py
 │   ├── io.py
 │   ├── kinematics.py
+│   ├── math3d.py
 │   ├── motion.py
+│   ├── motion_layers.py
 │   ├── motion_player.py
 │   ├── motion_state.py
-│   ├── math3d.py
 │   ├── pose.py
 │   └── skeleton.py
 ├── tests/
 │   ├── test_io.py
 │   ├── test_kinematics.py
-│   └── test_math3d.py
-├── pyproject.toml
-└── README.md
+│   ├── test_math3d.py
+│   ├── test_motion.py
+│   ├── test_motion_layers.py
+│   ├── test_motion_player.py
+│   └── test_motion_state.py
+└── pyproject.toml
 ```
-
-## Requirements
-
-- Python 3.10+
-- NumPy 1.24+
-- pytest 7.4+ (development/test extra)
 
 ## Install and test
 
-Run these commands from the `AI-Girl-3D` directory.
+Run from the `AI-Girl-3D` directory:
 
-Windows PowerShell:
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -72,52 +65,21 @@ python examples/state_machine.py
 python examples/export_pose.py
 ```
 
-macOS / Linux:
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -U pip
-pip install -e ".[dev]"
-pytest -q
-python examples/stand_pose.py
-python examples/export_pose.py
-```
+## Coordinate conventions
 
-The export example writes `output/humanoid_skeleton.json` and `output/stand_pose.json`.
-
-## Quick API example
-
-```python
-from aigirl3d.humanoid import make_starter_humanoid
-from aigirl3d.pose import Pose
-from aigirl3d.kinematics import forward_kinematics
-
-skeleton = make_starter_humanoid()
-pose = Pose()
-pose.set_euler(skeleton, "head", [0, 10, 0])
-world = forward_kinematics(skeleton, pose)
-
-print(world["head"].position)
-print(world["head"].rotation)  # quaternion (w, x, y, z)
-```
-
-## Coordinate and transform conventions
-
-- Right-handed coordinate system.
-- +Y is up, +Z is forward, +X is character-right.
-- Quaternion storage order is `(w, x, y, z)`.
-- Euler inputs and joint limits are degrees.
-- A bone's `rest_translation` is relative to its parent.
-- `Pose.root_translation` translates the skeleton root in world space.
+- Right-handed coordinate system; +Y is up, +Z is forward, +X is character-right.
+- Quaternions use `(w, x, y, z)`; Euler inputs and joint limits use degrees.
+- Bone rest translations are parent-relative; `Pose.root_translation` moves the skeleton root in world space.
 - FK returns world-space joint transforms; it does not calculate mesh vertices.
 
-## Architecture roadmap
+## Roadmap
 
-1. **Skeleton core (current):** hierarchy, quaternion math, joint limits, FK, JSON I/O.
-2. **Motion system (in progress):** authored keyframe clips, quaternion interpolation, pose blending, deterministic playback, named states and cross-fade transitions are implemented. Next: layered/additive motion and procedural gait.
-3. **CPU physics:** fixed-step rigid-body dynamics, collision/contact, joint constraints, center of mass and balance. Physics will remain behind a replaceable adapter.
-4. **Character binding:** mesh/skin binding, GLB import/export and offline Blender tooling.
-5. **AI Director:** validated high-level action schema, timeline planner and action API.
-6. **Voice integration:** speech events, visemes, emotion and LLM adapter.
+1. **Motion quality:** procedural gait, foot contact/locking, turning and motion transitions.
+2. **Multi-character runtime:** independent character pose/state instances with shared scene time and interaction events.
+3. **Story staging:** scene objects, character blocking, dialogue/action timeline and continuity checks.
+4. **Director and cameras:** convert a script into validated scene/action data, then plan coverage and cuts.
+5. **Output:** optional render, voice, subtitles and video adapters.
 
-The AI layer will issue validated semantic actions; it will not directly write arbitrary bone rotations. The renderer, voice stack and LLM remain optional adapters around the core.
+The priority is story clarity and believable character performance. AIGC is an optional production assistant, not the product's purpose. The core will accept explicit, validated actions and remain usable without an LLM.
+
+Blender may be used as an offline asset or rendering tool, but it is not the runtime core. Physics and renderers will be replaceable adapters.
