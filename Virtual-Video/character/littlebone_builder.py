@@ -100,11 +100,11 @@ for s in (-1,1):
 skull.append(uv("NasalBridge",(0,-14.0,91.0),(2.1,2.0,4.1),BONE))
 # Eyes sit inside sockets, independent for painting/replaceability
 for s in (-1,1):
-    uv("EyeSocketShadow",(s*7.0,-13.25,94.0),(5.0,1.2,5.4),SHADE)
-    uv("EyeBall",(s*7.0,-14.0,94.0),(4.0,3.2,4.5),WHITE)
-    uv("Iris",(s*7.0,-16.7,94.0),(2.15,1.0,2.55),IRIS)
-    uv("Pupil",(s*7.0,-17.45,94.0),(1.2,0.65,1.65),EYE)
-    uv("Catchlight",(s*7.0-0.7,-18.0,95.0),(0.72,0.38,0.82),WHITE,20,12)
+    skull.append(uv("EyeSocketShadow",(s*7.0,-13.25,94.0),(5.0,1.2,5.4),SHADE))
+    skull.append(uv("EyeBall",(s*7.0,-14.0,94.0),(4.0,3.2,4.5),WHITE))
+    skull.append(uv("Iris",(s*7.0,-16.7,94.0),(2.15,1.0,2.55),IRIS))
+    skull.append(uv("Pupil",(s*7.0,-17.45,94.0),(1.2,0.65,1.65),EYE))
+    skull.append(uv("Catchlight",(s*7.0-0.7,-18.0,95.0),(0.72,0.38,0.82),WHITE,20,12))
 register("SKULL",skull)
 
 # Movable lower jaw, separate from skull; teeth as rounded individual crowns.
