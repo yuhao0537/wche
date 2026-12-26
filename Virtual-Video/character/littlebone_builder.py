@@ -137,16 +137,35 @@ register("PELVIS",[uv("Pelvis",(0,0,46),(12.5,7.5,6.0),BONE),
 
 # Limbs are separate printable pieces. Ball-joint bosses and socket cups are sized
 # with printer clearance. Each joint is a physical assembly, not a rigid fused mesh.
-def limb_segment(key, a, b, r, ball_at=None, ball_r=3.2):
+def socket_cup(name, center, outer_r=4.1, ball_r=3.0, opening_r=2.15):
+    # Hollow spherical cup with an open throat. Boolean cut leaves a 0.4 mm
+    # nominal radial clearance around the mating ball.
+    cup=uv(name+"_outer",center,(outer_r,)*3,BONE,32,20)
+    cutter=uv(name+"_inner",center,(ball_r+CLEARANCE,)*3,SHADE,32,20)
+    bpy.context.view_layer.objects.active=cup
+    mod=cup.modifiers.new("Ball cavity","BOOLEAN"); mod.operation='DIFFERENCE'; mod.object=cutter
+    try: bpy.ops.object.modifier_apply(modifier=mod.name)
+    except Exception: pass
+    bpy.data.objects.remove(cutter,do_unlink=True)
+    throat=cylinder(name+"_throat",center,opening_r,outer_r*2.5,SHADE,axis=(0,0,1))
+    bpy.context.view_layer.objects.active=cup
+    mod=cup.modifiers.new("Socket opening","BOOLEAN"); mod.operation='DIFFERENCE'; mod.object=throat
+    try: bpy.ops.object.modifier_apply(modifier=mod.name)
+    except Exception: pass
+    bpy.data.objects.remove(throat,do_unlink=True)
+    return cup
+
+def limb_segment(key, a, b, r, ball_at=None, ball_r=3.0, socket_at=None):
     objs=[bone_part(key+"_shaft",a,b,r)]
     if ball_at is not None: objs.append(uv(key+"_ball",ball_at,(ball_r,)*3,BONE))
+    if socket_at is not None: objs.append(socket_cup(key+"_socket",socket_at,outer_r=ball_r+1.1,ball_r=ball_r-0.4))
     return register(key,objs)
 # Shoulder sockets and upper arms; arm pivots are transverse (X axis).
 for s,side in ((-1,"L"),(1,"R")):
     shoulder=(s*16,0,69); elbow=(s*23,0,55); wrist=(s*25,-1,43)
     limb_segment("UPPER_ARM_"+side,shoulder,elbow,3.0,elbow,3.0)
-    limb_segment("FOREARM_"+side,elbow,wrist,2.5,wrist,2.7)
-    hand=[uv("Palm",(s*26,-2,39),(4.0,2.8,4.0),BONE)]
+    limb_segment("FOREARM_"+side,elbow,wrist,2.5,wrist,2.7,elbow)
+    hand=[uv("Palm",(s*26,-2,39),(4.0,2.8,4.0),BONE), socket_cup("WristSocket",(s*25,-1,43),3.8,2.7,1.9)]
     for j in range(4):
         x=s*(23.2+j*1.8)
         hand.append(capsule("Finger",(x,-2,38),(x+s*0.7,-2,34),0.9,BONE))
@@ -154,7 +173,7 @@ for s,side in ((-1,"L"),(1,"R")):
     register("HAND_"+side,hand)
     hip=(s*7,0,43); knee=(s*8,0,24); ankle=(s*8,-1,7)
     limb_segment("THIGH_"+side,hip,knee,4.0,knee,3.5)
-    limb_segment("SHIN_"+side,knee,ankle,3.0,ankle,2.8)
+    limb_segment("SHIN_"+side,knee,ankle,3.0,ankle,2.8,knee)
     foot=[uv("Heel",(s*8,-3,4),(4.3,7.0,3.2),BONE),
           uv("Toe",(s*8,-9,3.5),(4.5,4.5,2.7),BONE)]
     register("FOOT_"+side,foot)
@@ -225,7 +244,7 @@ manifest={
  "style":"cinematic_soft_3d","anatomy":"complete stylized skeleton",
  "printer_clearance_mm":CLEARANCE,
  "parts":sorted(parts.keys()),
- "assembly_note":"Ball-joint articulation is a prototype. Validate fit on a small test print before printing the full set."
+ "assembly_note":"Ball/socket cup prototypes use nominal clearance. Validate retention, print orientation and fit with test coupons before full production."
 }
 with open(os.path.join(OUT,"LittleBone_manifest.json"),"w",encoding="utf-8") as f:
     json.dump(manifest,f,ensure_ascii=False,indent=2)
