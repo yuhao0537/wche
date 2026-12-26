@@ -65,9 +65,9 @@ def apply_cinematic_finish(scene, camera, quality=None):
     tree.links.new(layers.outputs["Image"], glare.inputs["Image"])
     tree.links.new(glare.outputs["Image"], composite.inputs["Image"])
 
-    # Keep focus deep enough for a two-character medium shot; callers can override.
+    # DOF stays off by default so both speaking characters remain sharp.\n    # A shot-specific focus object can enable it later when the director marks a close-up.
     if camera and camera.type == "CAMERA":
-        camera.data.dof.use_dof = True
+        camera.data.dof.use_dof = False
         camera.data.dof.aperture_fstop = 8.0
         camera.data.dof.aperture_blades = 6
 
