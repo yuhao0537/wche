@@ -1,0 +1,38 @@
+{
+  "character": {
+    "name": "LittleBone",
+    "style": "cinematic_soft_3d",
+    "anatomy": "complete_stylized_skeleton",
+    "face_direction": "-Y",
+    "height_mm": 120,
+    "head": {
+      "cranium_scale": [
+        18.2,
+        15.2,
+        17
+      ],
+      "eye": "glossy_honey_brown",
+      "jaw": "separate_print_part",
+      "teeth": "individual"
+    },
+    "materials": {
+      "bone": "warm_ivory",
+      "roughness": 0.4,
+      "subsurface": 0.07
+    },
+    "signature_accessory": "removable_teal_scarf"
+  },
+  "printing": {
+    "units": "mm",
+    "nominal_height": 120,
+    "radial_clearance_mm": 0.3,
+    "export": "separate_STL_parts",
+    "test_coupon_required": true,
+    "not_yet_validated_as_snap_fit": true
+  },
+  "integration": {
+    "preserve_existing_rigify": true,
+    "replace_existing_character_automatically": false,
+    "adapter_required": true
+  }
+}
