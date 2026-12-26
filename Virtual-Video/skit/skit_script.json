@@ -1,0 +1,18 @@
+{
+  "title": "深夜加班的两具骷髅",
+  "subtitle": "凌晨三点 · 版本 v99.0",
+  "fps": 24,
+  "characters": {
+    "A": {"name": "老骨", "voice": "zh-CN-YunxiNeural", "rate": "+2%", "pitch": "-6Hz", "color": "00E5FF"},
+    "B": {"name": "小骨", "voice": "zh-CN-XiaoyiNeural", "rate": "+6%", "pitch": "+10Hz", "color": "FF6BD6"}
+  },
+  "lines": [
+    {"id": "L1", "who": "A", "text": "三点了……这版方案，还要改？"},
+    {"id": "L2", "who": "B", "text": "老板说，再改亿版，就下班。"},
+    {"id": "L3", "who": "A", "text": "……我骨头都要熬散架了。"},
+    {"id": "L4", "who": "B", "text": "正好，散了我帮你拼回去。"},
+    {"id": "L5", "who": "A", "text": "先做两个俯卧撑，提提神！"},
+    {"id": "L6", "who": "B", "text": "加油！改完这版，咱就——"},
+    {"id": "L7", "who": "A", "text": "下班！"}
+  ]
+}

@@ -1,0 +1,37 @@
+﻿[Script Info]
+Title: 有求必应
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 406
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Microsoft YaHei,21,&H00FFFFFF,&H00FFFFFF,&H00101010,&H90000000,0,0,0,0,100,100,0.4,0,1,2.2,1.2,2,36,36,15,1
+Style: Title,KaiTi,42,&H004BC2FF,&H00FFFFFF,&H00101010,&H80000000,-1,0,0,0,100,100,3.0,0,1,2.8,2.0,8,24,24,14,1
+Style: TitleSub,Microsoft YaHei,15,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,1.6,0,1,1.8,1.2,8,24,24,66,1
+Style: EndCard,KaiTi,30,&H004BC2FF,&H00FFFFFF,&H00101010,&H90000000,-1,0,0,0,100,100,2.0,0,1,2.6,1.6,2,20,20,50,1
+Style: Credit,Microsoft YaHei,12,&H00E8E8E8,&H00FFFFFF,&H00101010,&H90000000,0,0,0,0,100,100,1.0,0,1,1.4,0.8,2,20,20,18,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.15,0:00:02.65,Title,,0,0,0,,{\fad(450,350)}有求必应
+Dialogue: 1,0:00:00.35,0:00:02.65,TitleSub,,0,0,0,,{\fad(450,300)}公园大树下 · 骨半仙摆摊记
+Dialogue: 2,0:01:12.49,0:01:15.84,EndCard,,0,0,0,,{\fad(350,300)}有求必应 · 概不退签
+Dialogue: 2,0:01:12.59,0:01:15.89,Credit,,0,0,0,,{\fad(350,300)}小骨头本色出演 · 全程零蒙皮
+Dialogue: 3,0:00:02.80,0:00:07.84,Sub,,0,0,0,,{\fad(40,30)}{\c&H00FFE500&}小骨头：{\c&HFFFFFF&}大师，您这招牌上写着有求必应，真的假的？
+Dialogue: 3,0:00:08.09,0:00:13.45,Sub,,0,0,0,,{\fad(40,30)}{\c&H004BC2FF&}骨半仙：{\c&HFFFFFF&}童叟无欺。我这墨镜一戴，看骨相最准。
+Dialogue: 3,0:00:13.66,0:00:17.31,Sub,,0,0,0,,{\fad(40,30)}{\c&H00FFE500&}小骨头：{\c&HFFFFFF&}那您先瞧瞧我！我这骨相怎么样？
+Dialogue: 3,0:00:17.52,0:00:23.09,Sub,,0,0,0,,{\fad(40,30)}{\c&H004BC2FF&}骨半仙：{\c&HFFFFFF&}骨相清奇，骨骼清瘦……浑身上下，没二两肉。
+Dialogue: 3,0:00:23.54,0:00:28.63,Sub,,0,0,0,,{\fad(40,30)}{\c&H00FFE500&}小骨头：{\c&HFFFFFF&}您这不废话嘛！我天生就是骷髅，说点有用的！
+Dialogue: 3,0:00:28.86,0:00:33.99,Sub,,0,0,0,,{\fad(40,30)}{\c&H004BC2FF&}骨半仙：{\c&HFFFFFF&}莫急莫急。把手伸出来，老夫给你掐指一算。
+Dialogue: 3,0:00:34.18,0:00:38.29,Sub,,0,0,0,,{\fad(40,30)}{\c&H00FFE500&}小骨头：{\c&HFFFFFF&}大师，那我今年能不能暴富、脱单？
+Dialogue: 3,0:00:38.48,0:00:43.04,Sub,,0,0,0,,{\fad(40,30)}{\c&H004BC2FF&}骨半仙：{\c&HFFFFFF&}且容我摇上一签……天灵灵，地灵灵！
+Dialogue: 3,0:00:43.61,0:00:49.57,Sub,,0,0,0,,{\fad(40,30)}{\c&H004BC2FF&}骨半仙：{\c&HFFFFFF&}签上说了：你今年的财运，骨瘦如柴，囊中羞涩。
+Dialogue: 3,0:00:49.98,0:00:53.53,Sub,,0,0,0,,{\fad(40,30)}{\c&H00FFE500&}小骨头：{\c&HFFFFFF&}这叫什么话！您给指条明路啊！
+Dialogue: 3,0:00:53.72,0:00:59.12,Sub,,0,0,0,,{\fad(40,30)}{\c&H004BC2FF&}骨半仙：{\c&HFFFFFF&}明路好找。出公园往西，左拐就是彩票站。
+Dialogue: 3,0:00:59.33,0:01:01.73,Sub,,0,0,0,,{\fad(40,30)}{\c&H00FFE500&}小骨头：{\c&HFFFFFF&}那……要是不中呢？
+Dialogue: 3,0:01:01.92,0:01:06.51,Sub,,0,0,0,,{\fad(40,30)}{\c&H004BC2FF&}骨半仙：{\c&HFFFFFF&}不中，那是你心不诚，与本半仙何干！
+Dialogue: 3,0:01:06.88,0:01:12.09,Sub,,0,0,0,,{\fad(40,30)}{\c&H00FFE500&}小骨头：{\c&HFFFFFF&}好家伙！合着有求必应，应不应全看您心情啊！

@@ -1,0 +1,16 @@
+# 中间产物与大体积二进制
+*.blend
+*.blend1
+*.zip
+*.pck
+*.miora
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.wav
+*.npz
+*.log
+__pycache__/
+*.pyc
+frames/

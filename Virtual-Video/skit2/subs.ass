@@ -1,0 +1,37 @@
+﻿[Script Info]
+Title: 深夜加班的两具骷髅
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 406
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: SubA,Microsoft YaHei,21,&H0000E5FF,&H00FFFFFF,&H00101010,&H90000000,0,0,0,0,100,100,0.4,0,1,2.0,1.2,2,36,36,16,1
+Style: SubB,Microsoft YaHei,21,&H004BC2FF,&H00FFFFFF,&H00101010,&H90000000,0,0,0,0,100,100,0.4,0,1,2.0,1.2,2,36,36,16,1
+Style: Title,Microsoft YaHei,38,&H00FFFFFF,&H00FFFFFF,&H00101010,&H90000000,-1,0,0,0,100,100,2.0,0,1,2.6,1.8,8,24,24,10,1
+Style: TitleSub,Microsoft YaHei,15,&H00FFC24B,&H00FFFFFF,&H00101010,&H90000000,0,0,0,0,100,100,1.4,0,1,1.6,1.0,8,24,24,54,1
+Style: EndCard,Microsoft YaHei,28,&H00FFFFFF,&H00FFFFFF,&H00101010,&H90000000,-1,0,0,0,100,100,1.8,0,1,2.4,1.8,2,20,20,92,1
+Style: Credit,Microsoft YaHei,12,&H00D8D8D8,&H00FFFFFF,&H00101010,&H90000000,0,0,0,0,100,100,1.0,0,1,1.4,0.8,2,20,20,36,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:02.95,Title,,0,0,0,,{\fad(500,350)}报菜名
+Dialogue: 1,0:00:00.25,0:00:02.95,TitleSub,,0,0,0,,{\fad(500,300)}赛博相声园子 · 第 99 场
+Dialogue: 2,0:00:51.30,0:00:53.25,EndCard,,0,0,0,,{\fad(350,300)}谢谢您呐 · 下回见
+Dialogue: 2,0:00:51.40,0:00:53.35,Credit,,0,0,0,,{\fad(350,300)}据传统相声贯口《报菜名》整理改编
+Dialogue: 3,0:00:03.40,0:00:05.93,SubA,,0,0,0,,{\fad(50,40)}{\c&H00FFE500&}大骨：{\c&HFFFFFF&}这么着吧，我请您吃饭！
+Dialogue: 3,0:00:06.15,0:00:08.85,SubB,,0,0,0,,{\fad(50,40)}{\c&H004BC2FF&}二骨：{\c&HFFFFFF&}哟，您请我吃什么呀？
+Dialogue: 3,0:00:09.05,0:00:12.04,SubA,,0,0,0,,{\fad(50,40)}{\c&H00FFE500&}大骨：{\c&HFFFFFF&}满汉全席，南北大菜！
+Dialogue: 3,0:00:12.26,0:00:16.76,SubB,,0,0,0,,{\fad(50,40)}{\c&H004BC2FF&}二骨：{\c&HFFFFFF&}嚯！您要能把菜名说上几样儿，就算您请了。
+Dialogue: 3,0:00:17.00,0:00:20.87,SubA,,0,0,0,,{\fad(50,40)}{\c&H00FFE500&}大骨：{\c&HFFFFFF&}听好了！蒸羊羔、蒸熊掌、蒸鹿尾儿、烧花鸭、
+Dialogue: 3,0:00:20.81,0:00:24.32,SubA,,0,0,0,,{\fad(50,40)}{\c&HFFFFFF&}烧雏鸡、烧子鹅、卤煮咸鸭、酱鸡、腊肉、
+Dialogue: 3,0:00:24.26,0:00:27.40,SubA,,0,0,0,,{\fad(50,40)}{\c&HFFFFFF&}松花小肚儿、晾肉、香肠、什锦苏盘！
+Dialogue: 3,0:00:27.68,0:00:30.55,SubB,,0,0,0,,{\fad(50,40)}{\c&H004BC2FF&}二骨：{\c&HFFFFFF&}好家伙！还有吗？
+Dialogue: 3,0:00:30.79,0:00:35.13,SubA,,0,0,0,,{\fad(50,40)}{\c&H00FFE500&}大骨：{\c&HFFFFFF&}罐儿野鸡、罐儿鹌鹑、卤什锦、卤子鹅、卤虾、烩虾、
+Dialogue: 3,0:00:35.07,0:00:38.70,SubA,,0,0,0,,{\fad(50,40)}{\c&HFFFFFF&}炝虾仁儿、山鸡、兔脯、银鱼、清蒸哈什蚂！
+Dialogue: 3,0:00:38.94,0:00:43.32,SubB,,0,0,0,,{\fad(50,40)}{\c&H004BC2FF&}二骨：{\c&HFFFFFF&}得了！您这是报菜名儿呢，还是背菜单儿呢？
+Dialogue: 3,0:00:43.54,0:00:46.82,SubA,,0,0,0,,{\fad(50,40)}{\c&H00FFE500&}大骨：{\c&HFFFFFF&}这叫贯口！还有一百多道呢——
+Dialogue: 3,0:00:47.06,0:00:50.84,SubB,,0,0,0,,{\fad(50,40)}{\c&H004BC2FF&}二骨：{\c&HFFFFFF&}甭报了甭报了！我听着都饱了！

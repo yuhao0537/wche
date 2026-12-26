@@ -1,0 +1,29 @@
+﻿[Script Info]
+Title: 深夜加班的两具骷髅
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 406
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: SubA,Microsoft YaHei,21,&H0000E5FF,&H00FFFFFF,&H00101010,&H90000000,0,0,0,0,100,100,0.4,0,1,2.0,1.2,2,36,36,16,1
+Style: SubB,Microsoft YaHei,21,&H00D66BFF,&H00FFFFFF,&H00101010,&H90000000,0,0,0,0,100,100,0.4,0,1,2.0,1.2,2,36,36,16,1
+Style: Title,Microsoft YaHei,32,&H00FFFFFF,&H00FFFFFF,&H00101010,&H90000000,-1,0,0,0,100,100,2.0,0,1,2.6,1.8,8,24,24,10,1
+Style: TitleSub,Microsoft YaHei,14,&H0000E5FF,&H00FFFFFF,&H00101010,&H90000000,0,0,0,0,100,100,1.4,0,1,1.6,1.0,8,24,24,54,1
+Style: EndCard,Microsoft YaHei,28,&H00FFFFFF,&H00FFFFFF,&H00101010,&H90000000,-1,0,0,0,100,100,1.8,0,1,2.4,1.8,2,20,20,66,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:02.90,Title,,0,0,0,,{\fad(500,350)}深夜加班的两具骷髅
+Dialogue: 1,0:00:00.25,0:00:02.90,TitleSub,,0,0,0,,{\fad(500,300)}凌晨三点 · 版本 v99.0
+Dialogue: 2,0:00:27.20,0:00:29.80,EndCard,,0,0,0,,{\fad(350,300)}改完这版，就下班。
+Dialogue: 3,0:00:03.30,0:00:07.03,SubA,,0,0,0,,{\fad(60,50)}{\c&H00FFE500&}老骨：{\c&HFFFFFF&}三点了……这版方案，还要改？
+Dialogue: 3,0:00:07.30,0:00:10.50,SubB,,0,0,0,,{\fad(60,50)}{\c&H00D66BFF&}小骨：{\c&HFFFFFF&}老板说，再改亿版，就下班。
+Dialogue: 3,0:00:10.72,0:00:13.05,SubA,,0,0,0,,{\fad(60,50)}{\c&H00FFE500&}老骨：{\c&HFFFFFF&}……我骨头都要熬散架了。
+Dialogue: 3,0:00:13.27,0:00:16.21,SubB,,0,0,0,,{\fad(60,50)}{\c&H00D66BFF&}小骨：{\c&HFFFFFF&}正好，散了我帮你拼回去。
+Dialogue: 3,0:00:16.43,0:00:19.61,SubA,,0,0,0,,{\fad(60,50)}{\c&H00FFE500&}老骨：{\c&HFFFFFF&}先做两个俯卧撑，提提神！
+Dialogue: 3,0:00:20.29,0:00:23.51,SubB,,0,0,0,,{\fad(60,50)}{\c&H00D66BFF&}小骨：{\c&HFFFFFF&}加油！改完这版，咱就——
+Dialogue: 3,0:00:23.69,0:00:25.38,SubA,,0,0,0,,{\fad(60,50)}{\c&H00FFE500&}老骨：{\c&HFFFFFF&}下班！
