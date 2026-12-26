@@ -1,21 +1,25 @@
 # -*- coding: utf-8 -*-
 """Cinematic finishing for Virtual-Video (Blender 3.6+ / Eevee).
 
+This is a look-development pass only: it does not alter rigs, animation,
+timeline, dialogue, lipsync, scene geometry, or camera blocking.
 Select quality with VIDEO_QUALITY=preview|standard|cinematic.
-This module only changes render/post settings; it does not touch rigs or animation.
 """
 import os
 
 PROFILES = {
-    "preview": {"resolution": (640, 360), "samples": 24},
-    "standard": {"resolution": (1280, 720), "samples": 64},
-    "cinematic": {"resolution": (1920, 1080), "samples": 96},
+    "preview": {"resolution": (640, 360), "samples": 32},
+    "standard": {"resolution": (1280, 720), "samples": 80},
+    "cinematic": {"resolution": (1920, 1080), "samples": 128},
 }
 
 
 def _set_if(obj, name, value):
     if hasattr(obj, name):
-        setattr(obj, name, value)
+        try:
+            setattr(obj, name, value)
+        except (TypeError, ValueError, AttributeError):
+            pass
 
 
 def apply_cinematic_finish(scene, camera, quality=None):
@@ -29,26 +33,28 @@ def apply_cinematic_finish(scene, camera, quality=None):
     scene.render.image_settings.color_mode = "RGBA"
     scene.render.fps = scene.render.fps or 30
 
+    # More temporal samples reduce shimmer on moving characters and thin props.
     eevee = scene.eevee
     _set_if(eevee, "taa_render_samples", profile["samples"])
     _set_if(eevee, "use_gtao", True)
-    _set_if(eevee, "gtao_distance", 3.0)
-    _set_if(eevee, "gtao_factor", 1.25)
+    # Keep AO local: a large AO radius makes the whole scene muddy.
+    _set_if(eevee, "gtao_distance", 1.0)
+    _set_if(eevee, "gtao_factor", 1.18)
     _set_if(eevee, "use_soft_shadows", True)
 
-    # Filmic keeps neon highlights and warm desk lights from clipping harshly.
+    # Preserve highlight detail while giving the night-office scene richer contrast.
     scene.view_settings.view_transform = "Filmic"
-    scene.view_settings.look = "Medium High Contrast"
-    scene.view_settings.exposure = 0.0
+    _set_if(scene.view_settings, "look", "High Contrast")
+    scene.view_settings.exposure = 0.15
     scene.view_settings.gamma = 1.0
 
-    # Soft contact shadows help feet, desk props and bones sit in the scene.
+    # Enable soft/contact shadows where supported by the Blender version.
     for ob in scene.objects:
-        if ob.type == "LIGHT" and hasattr(ob.data, "use_shadow"):
-            ob.data.use_shadow = True
+        if ob.type == "LIGHT":
+            _set_if(ob.data, "use_shadow", True)
             _set_if(ob.data, "use_contact_shadow", True)
 
-    # A restrained compositor glow replaces the old Eevee bloom dependency.
+    # Restrained glow only on bright practicals/neon; avoid washing out the image.
     scene.use_nodes = True
     tree = scene.node_tree
     tree.nodes.clear()
@@ -56,8 +62,9 @@ def apply_cinematic_finish(scene, camera, quality=None):
     glare = tree.nodes.new("CompositorNodeGlare")
     glare.glare_type = "FOG_GLOW"
     glare.quality = "HIGH"
-    glare.threshold = 1.4
-    glare.size = 7
+    glare.threshold = 2.0
+    glare.size = 6
+    _set_if(glare, "mix", -0.92)
     composite = tree.nodes.new("CompositorNodeComposite")
     layers.location = (-320, 40)
     glare.location = (-80, 40)
@@ -65,7 +72,7 @@ def apply_cinematic_finish(scene, camera, quality=None):
     tree.links.new(layers.outputs["Image"], glare.inputs["Image"])
     tree.links.new(glare.outputs["Image"], composite.inputs["Image"])
 
-    # DOF stays off by default so both speaking characters remain sharp.\n    # A shot-specific focus object can enable it later when the director marks a close-up.
+    # Keep dialogue two-shots sharp. DOF can be enabled later per close-up shot.
     if camera and camera.type == "CAMERA":
         camera.data.dof.use_dof = False
         camera.data.dof.aperture_fstop = 8.0
