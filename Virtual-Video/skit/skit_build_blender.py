@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOTDIR = os.path.dirname(HERE)
 sys.path.insert(0, ROOTDIR)
 import clip_library as lib
+from rendering.cinematic_finish import apply_cinematic_finish
 
 TL = json.load(open(os.path.join(HERE, "timeline.json"), encoding="utf-8"))
 LIPS_PATH = os.path.join(HERE, "lipsync.json")
@@ -452,18 +453,8 @@ for ob in (rootA, armA, rootB, armB, cam, cam.data):
 scene.render.fps = FPS
 scene.frame_start = 1
 scene.frame_end = NFRAMES
-scene.render.resolution_x = 720
-scene.render.resolution_y = 406
-scene.render.resolution_percentage = 100
-scene.render.engine = 'BLENDER_EEVEE'
-scene.eevee.taa_render_samples = 10
-try:
-    scene.eevee.use_bloom = True
-    scene.eevee.bloom_threshold = 1.0
-    scene.eevee.bloom_intensity = 0.05
-    scene.eevee.bloom_radius = 4.5
-except Exception as e:
-    print('BLOOM_SKIP', e)
+quality = apply_cinematic_finish(scene, cam)
+print('RENDER_PROFILE', quality)
 
 cam.data.clip_start = 0.1
 cam.data.clip_end = 200.0
