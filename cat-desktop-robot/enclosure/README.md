@@ -54,4 +54,4 @@ Before printing a final fit-check, verify:
 4. Actual USB-C receptacle body and cable clearance.
 5. The split seam, wall thickness, and print tolerances for the chosen printer/material.
 
-The 50 × 58 × 25 mm envelope is the intended design target; verify the rendered mesh bounding box in OpenSCAD or the slicer before production.
+The revised ear tip is set to Y=58.6 mm. OpenSCAD CGAL renders produced closed STL meshes; measured body shell bounds are approximately 49.88 × 57.96 × 12.45 mm per half, and the assembly is approximately 54.24 × 57.96 × 24.91 mm including protruding side buttons. The 50 × 58 × 25 mm target applies to the main enclosure body; side button caps extend beyond the 50 mm body width.
