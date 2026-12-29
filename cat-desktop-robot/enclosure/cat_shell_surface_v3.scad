@@ -5,7 +5,7 @@
 // Shell exterior only. No PCB/battery/speaker internal layout.
 // Render parts by changing PART: assembly/front_shell/rear_shell/ear_insert_L/ear_insert_R/button/rear_trim
 
-$fn=72;
+$fn=24;
 PART="assembly";
 
 // ---------- Master dimensions ----------
@@ -66,7 +66,7 @@ module cat_ear(x){
             translate([0,49.0,ZC]) scale([4.0,2.0,6.2]) sphere(r=1);
             translate([0,52.0,ZC]) scale([2.7,1.7,4.4]) sphere(r=1);
             translate([0,55.0,ZC]) scale([1.3,1.2,2.35]) sphere(r=1);
-            translate([0,56.9,ZC]) scale([0.32,0.42,0.7]) sphere(r=1);
+            translate([0,58.6,ZC]) scale([0.32,0.42,0.7]) sphere(r=1);
         }
 }
 module outer_form(){
