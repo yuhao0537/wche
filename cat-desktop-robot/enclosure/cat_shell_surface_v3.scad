@@ -121,9 +121,16 @@ module pink_ear_insert(x){
 }
 
 module side_button_holes(){
-    for(y=BUTTON_YS)
+    for(y=BUTTON_YS){
+        // Rounded 11.95 mm square seat for the 11.7 mm button base.
+        translate([W/2-1.65,y,BUTTON_Z])
+            rotate([0,90,0])
+                linear_extrude(height=1.75)
+                    rr2d(11.95,11.95,1.25);
+        // Circular actuator clearance through the remaining side wall.
         translate([W/2-0.1,y,BUTTON_Z])
             rotate([0,90,0]) cylinder(h=5.0,d=BUTTON_BORE_D,center=true);
+    }
 }
 
 module microphone_holes(){
@@ -202,7 +209,7 @@ module assembly(){
     color("lightpink") pink_ear_insert(EAR_X);
     color("white")
         for(y=BUTTON_YS)
-            translate([W/2-1.0,y,BUTTON_Z]) button();
+            translate([W/2-1.65,y,BUTTON_Z]) button();
 }
 
 if(PART=="front_shell") front_shell();
