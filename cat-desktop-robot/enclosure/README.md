@@ -27,7 +27,7 @@
 - Pink ear pads are independent convex 3D parts intended to follow the front slope of each ear.
 - The front screen opening exposes a 27 × 27 mm area. A rear counterbore locates the 30 × 30 mm screen module. A small relief below the module provides a preliminary flex-cable exit.
 - The rear panel recess is cosmetic. No PCB, battery, speaker bracket, or internal electronics layout is included, per request.
-- Two side button bores, two microphone apertures, and a lower USB-C clearance are included.
+- Two side button stations have rounded 11.95 mm square seats for the 11.7 mm button bases, plus Ø7.1 mm actuator clearances; two microphone apertures and a lower USB-C clearance are included.
 
 ## OpenSCAD usage
 
