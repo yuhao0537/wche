@@ -1,0 +1,36 @@
+name: Build Cat Desktop Robot Enclosure
+
+on:
+  push:
+    paths:
+      - "cat-desktop-robot/enclosure/cat_shell_surface_v3.scad"
+      - ".github/workflows/build-cat-shell.yml"
+  workflow_dispatch:
+
+jobs:
+  export-stl:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install OpenSCAD
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openscad
+      - name: Render STL parts
+        working-directory: cat-desktop-robot/enclosure
+        run: |
+          mkdir -p build
+          for part in front_shell rear_shell ear_insert_L ear_insert_R button rear_trim assembly; do
+            openscad -o "build/${part}.stl" -D "PART=\"${part}\"" cat_shell_surface_v3.scad
+          done
+          cp cat_shell_surface_v3.scad build/
+          cp README.md build/README.md
+          cd build
+          zip -qr ../cat_shell_surface_v3_OpenSCAD_STL.zip .
+      - name: Upload STL package
+        uses: actions/upload-artifact@v4
+        with:
+          name: cat-shell-v3-openscad-stl
+          path: cat-desktop-robot/enclosure/cat_shell_surface_v3_OpenSCAD_STL.zip
+          retention-days: 90
